@@ -24,7 +24,7 @@ npm install
 
 The developer portal requires API Management's REST API to manage the content and a blob storage to host uploaded files (e.g., images).
 
-### File: ./src/config.design.json`
+### File ./src/config.design.json`
 
 ```json
 {
@@ -42,7 +42,7 @@ The developer portal requires API Management's REST API to manage the content an
 1. `"blobStorageContainer"` specifies the container your media files will be uploaded to during local development. You can keep the default value, or adjust it.
 1. Navigate to your Storage Account in the Azure portal. Choose the *Shared access signature* section and generate a blob service SAS URL. Paste this URL in `"blobStorageUrl": "https://<account>.blob.core.windows.net?st=..."`.
 
-### File: `./src/config.publish.json`
+### File `./src/config.publish.json`
 
 ```json
 {
@@ -60,7 +60,7 @@ The developer portal requires API Management's REST API to manage the content an
 1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
 1. `"blobStorageContainer"` should have the same value as in the `./src/config.design.json` file.
 
-### File: `./src/config.runtime.json`
+### File `./src/config.runtime.json`
 
 ```json
 {
