@@ -20,3 +20,7 @@ The portal components can be logically divided into two categories: *code* and *
 *Portal data*, except for media, is expressed as JSON documents.
 
 *API Management data* includes entities such as APIs, Operations, Products, Subscriptions.
+
+## Next steps
+
+Learn about [[Local development]].

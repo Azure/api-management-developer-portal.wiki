@@ -24,7 +24,7 @@ npm install
 
 The developer portal requires API Management's REST API to manage the content and a blob storage to host uploaded files (e.g., images).
 
-### `./src/config.design.json` file
+### File: ./src/config.design.json`
 
 ```json
 {
@@ -42,7 +42,7 @@ The developer portal requires API Management's REST API to manage the content an
 1. `"blobStorageContainer"` specifies the container your media files will be uploaded to during local development. You can keep the default value, or adjust it.
 1. Navigate to your Storage Account in the Azure portal. Choose the *Shared access signature* section and generate a blob service SAS URL. Paste this URL in `"blobStorageUrl": "https://<account>.blob.core.windows.net?st=..."`.
 
-### `./src/config.publish.json` file
+### File: `./src/config.publish.json`
 
 ```json
 {
@@ -60,7 +60,7 @@ The developer portal requires API Management's REST API to manage the content an
 1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
 1. `"blobStorageContainer"` should have the same value as in the `./src/config.design.json` file.
 
-### `./src/config.runtime.json` file
+### File: `./src/config.runtime.json`
 
 ```json
 {
@@ -139,7 +139,7 @@ Any changes to the codebase of the project will trigger a rebuild, and refresh y
 
 ## Step 5: Edit through the visual editor
 
-You can customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. If you have troubles figuring out the visual editor, this video might be helpful: https://youtu.be/Uz6kuI7JnkM
+You can customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. If you have troubles figuring out the visual editor, [this video](https://youtu.be/Uz6kuI7JnkM) might be helpful.
 
 Every change will be automatically saved in your API Management instance in real-time. The next versions of the portal will feature *undo* functionality to allow you to revert accidental changes.
 
@@ -172,3 +172,7 @@ Replace the `<account name>` and `<account key>` with the information you specif
 Your website is now live under the hostname specified in your Azure Storage properties (*Primary endpoint* in *Static websites*).
 
 ![API Management developer portal development - visit portal](media/readme-dev-visit.png)
+
+## Next steps
+
+Learn about [[Advanced local development]].

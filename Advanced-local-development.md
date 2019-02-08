@@ -1,6 +1,6 @@
 ## Edit content through files, not visual editor
 
-In the tutorial we described the workflow of editing content and customizing the portal through the built-in visual editor. You can also use REST API to fetch the underlying data files, edit them directly in a text editor, and upload new versions through API calls.
+In the previous section we described the workflow of editing content and customizing the portal through the built-in visual editor. You can also use REST API to fetch the underlying data files, edit them directly in a text editor, and upload new versions through API calls.
 
 ## Bring your own CMS
 
@@ -24,7 +24,7 @@ Similarly, you can place a compiled and optimized publisher in the `./dist/publi
 npm run build-publisher
 ```
 
-## Using the Function App to publish the portal
+## Using Function App to publish the portal
 
 ![API Management developer portal development - publish external portal](docs/media/readme-dev-publish-external.png)
 
@@ -75,6 +75,6 @@ curl -X POST https://<function app name>.azurewebsites.net/api/publish
 
 ## Hosting and CDN
 
-Although in the tutorial we suggested using Azure Storage Account as a hosting for your website, you can publish the files through any solution, including hosting providers.
+Although in the previous section we suggested using Azure Storage Account as a hosting for your website, you can publish the files through any solution, including hosting providers.
 
 You can also front the files with a Content Delivery Network (CDN) to reduce page loading times. We recommend using [Azure CDN](https://azure.microsoft.com/en-us/services/cdn/).
