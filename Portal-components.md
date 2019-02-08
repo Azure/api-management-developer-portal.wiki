@@ -1,5 +1,3 @@
-## Portal components
-
 The portal components can be logically divided into two categories: *code* and *data*.
 
 *Code* is maintained in this repository and includes:
