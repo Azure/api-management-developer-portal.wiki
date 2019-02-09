@@ -24,7 +24,7 @@ npm install
 
 The developer portal requires API Management's REST API to manage the content and a blob storage to host uploaded files (e.g., images).
 
-### File ./src/config.design.json`
+### File `./src/config.design.json`
 
 ```json
 {
