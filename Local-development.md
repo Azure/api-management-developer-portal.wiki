@@ -1,5 +1,7 @@
 In this section, we describe how to setup your local development environment, carry out changes in the developer portal, and publish them. We discuss alternatives for the recommended workflow in the next section.
 
+**You can also watch a [video version of this tutorial](https://aka.ms/apimportalvideotutorial), where we spend more time explaining the functionality of the visual editor.**
+
 ## Requirements
 
 To set up a local development environment, you need to have:
@@ -139,7 +141,7 @@ Any changes to the codebase of the project will trigger a rebuild, and refresh y
 
 ## Step 5: Edit through the visual editor
 
-You can customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. If you have troubles figuring out the visual editor, [this video](https://youtu.be/Uz6kuI7JnkM) might be helpful.
+You can customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. If you have troubles figuring out the visual editor, check out the [video version of this tutorial](https://aka.ms/apimportalvideotutorial?t=449), where we explain its functionality.
 
 Every change will be automatically saved in your API Management instance in real-time. The next versions of the portal will feature *undo* functionality to allow you to revert accidental changes.
 

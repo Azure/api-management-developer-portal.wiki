@@ -26,13 +26,13 @@ npm run build-publisher
 
 ## Using Function App to publish the portal
 
-![API Management developer portal development - publish external portal](docs/media/readme-dev-publish-external.png)
+![API Management developer portal development - publish external portal](media/readme-dev-publish-external.png)
 
 Running the publishing step in the cloud is an alternative to executing it locally.
 
 To implement it with an Azure Function App, you will need to first:
 
-- [Create an Azure Function](https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-azure-function)
+- [Create an Azure Function](https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-azure-function). The Function needs to be a JavaScript language Function.
 - Install Azure Functions Core Tools:
     ```sh
     npm install –g azure-function-core-tools
