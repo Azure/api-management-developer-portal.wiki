@@ -106,14 +106,15 @@ Create the media container:
 
 API Management instances do not have any data specific to the new developer portal, so you need to provision it manually.
 
-First, specify your API Management service name and the REST API access token in the `scripts\generate.bat` file:
+First, specify your API Management service name, the REST API access token, and the storage account connection string in the `scripts\generate.bat` file:
 
 ```sh
-set access_token=SharedAccessSignature ...
-set service_name=...
+set service_name="service name"
+set access_token="SharedAccessSignature ..."
+set connection_string="DefaultEndpointsProtocol=..."
 ```
 
-`access_token` is the same value that you specified in the configuration files under the `managementApiAccessToken` parameter.
+`access_token` is the same value that you specified in the configuration files under the `managementApiAccessToken` parameter. `connection_string` is the connection string to the storage account, which will host media files.
 
 Then, execute the data generation script, which will upload content through [cURL]( https://curl.haxx.se/download.html) to the Management REST API:
 
@@ -136,6 +137,8 @@ npm start
 ```
 
 It will automatically open the default browser with your local developer portal instance. The default address is `http://localhost:8080`, but the port can change if `8080` is already occupied.
+
+**Currently, the portal works only in the Google Chrome browser.**
 
 Any changes to the codebase of the project will trigger a rebuild, and refresh your browser window.
 
