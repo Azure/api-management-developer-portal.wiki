@@ -1,0 +1,103 @@
+# Content management REST API
+
+The content of the portal is managed primarily by two endpoints content types and content items.
+
+## Content types
+A content type is an entity describing how a particular content item should look like: what is it, what fields does it have, their validation rules and constraints.
+
+By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog post*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Document*.
+
+### Get
+Returns all the content types:
+```
+GET /contentTypes
+```
+
+### Create or update
+Manages a specific content type: 
+```
+GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
+```
+
+```
+{
+   "id": "/subscriptions/{subscriptionId}/.../contentTypes/page",
+   "type": "Microsoft.ApiManagement/service/contentTypes",
+   "name": "page",
+   "properties": {
+       "name": "page",
+       "displayName": "Page",
+       "description": "A regular page.",
+       "version": 3,
+       "created": "2018-11-09T19:30:59.871Z",
+       "updated": "2018-11-09T19:30:59.871Z",
+       "fields": [{
+           "name": "title",
+           "type": "text", /* text, number, dateTime, reference, boolean, object */
+           "indexed": true,
+           "validation": {
+               "required": true,
+               "unique": true,
+               "pattern": "\\w",
+               "maxLength": 100
+           }
+       }, ... ]
+   }
+}
+```
+
+## Content items
+A content item is actual data described by a content type.
+
+### GET
+Pulls all content items of specific content type:
+```
+GET /contentTypes/{contentTypeId}/contentItems
+```
+Response example:
+```
+{
+    "value": [{ ... }, { ... }, { ... }],
+    "count": 100,
+    "nextLink": "/contentTypes/page/contentItems?$skip=15&api-version=2018-06-01-preview"
+}
+```
+
+### Create or update
+Manages a specific content item:
+```
+GET,PUT,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
+```
+Response example
+```
+{
+   "id": "/subscriptions/{subscriptionId}/.../contentItems/about",
+   "type": "Microsoft.ApiManagement/service/contentItems",
+   "name": "about",
+   "properties": {
+       "en_us": {
+           "title": "About",
+           "description": "Short story about the company.",
+           "keywords": "company, about",
+           "contentType": "../contentTypes/page",
+           "contentTypeVersion": 3,
+           "permalink": "/en-us/about",
+           "documentId": ".../contentTypes/document/contentItems/{documentId}"
+       },
+       "ru_ru": {
+           "title": "О нас",
+           "description": "Наша история.",
+           "keywords": "компания, о нас",
+           "contentType": "../contentTypes/page",
+           "contentTypeVersion": 3,
+           "permalink": "/es-sp/about",
+           "documentId": ".../contentTypes/document/contentItems/{documentId}"
+       }
+   }
+}
+```
+
+Query example:
+```
+GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
+```
