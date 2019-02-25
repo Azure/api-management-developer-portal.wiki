@@ -1,3 +1,5 @@
+# Content management REST API
+
 The content of the portal is managed primarily by two endpoints content types and content items.
 
 ## Content types
@@ -6,13 +8,13 @@ A content type is an entity describing how a particular content item should look
 By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog post*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Document*.
 
 ### Get
-Returns all the content types:
+Retrieve all content types:
 ```
 GET /contentTypes
 ```
 
 ### Create or update
-Manages a specific content type: 
+Manage a specific content type: 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 ```
@@ -48,7 +50,7 @@ GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 A content item is actual data described by a content type.
 
 ### Get
-Pulls all content items of specific content type:
+Pull all content items of specific content type:
 ```
 GET /contentTypes/{contentTypeId}/contentItems
 ```
@@ -66,7 +68,7 @@ Manages a specific content item:
 ```
 GET,PUT,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
 ```
-Response example
+Response example:
 ```
 {
    "id": "/subscriptions/{subscriptionId}/.../contentItems/about",
@@ -95,7 +97,7 @@ Response example
 }
 ```
 
-Query example:
+Filtering and ordering:
 ```
 GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
 ```
