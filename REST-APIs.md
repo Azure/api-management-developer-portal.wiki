@@ -1,5 +1,3 @@
-# Content management REST API
-
 The content of the portal is managed primarily by two endpoints content types and content items.
 
 ## Content types
@@ -62,6 +60,10 @@ Response example:
     "nextLink": "/contentTypes/page/contentItems?$skip=15&api-version=2018-06-01-preview"
 }
 ```
+Filtering and ordering:
+```
+GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
+```
 
 ### Create or update
 Manages a specific content item:
@@ -95,9 +97,4 @@ Response example:
        }
    }
 }
-```
-
-Filtering and ordering:
-```
-GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
 ```
