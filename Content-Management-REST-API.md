@@ -1,5 +1,3 @@
-# Content management REST API
-
 The content of the portal is managed primarily by two endpoints content types and content items.
 
 ## Content types
