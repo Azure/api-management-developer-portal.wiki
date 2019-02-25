@@ -8,4 +8,4 @@
 
 **Other**
 
-1. [[REST APIs]]
+[[Content management REST APIs]]
