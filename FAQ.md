@@ -1,4 +1,4 @@
-## Why the interactive developer console doesn't work?
+## Why doesn't the interactive developer console work?
 
 It is likely related to CORS. The interactive console makes a client-side API request from the browser. You can resolve the CORS problem by adding [a CORS policy](https://docs.microsoft.com/azure/api-management/api-management-cross-domain-policies#CORS) on your API(s). You can either specify all the parameters manually (e.g., origin as https://contoso.com) or use a wildcard `*` value.
 
