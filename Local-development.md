@@ -124,7 +124,7 @@ cd scripts
 cd ..
 ```
 
-If you're having troubles running the script, right click on the file and make sure that it is marked as an executable and that you have permissions to run it.
+If you're having troubles running the script, make sure the file is an executable and that you have permissions to run it.
 
 ## Step 4: Run the portal
 
