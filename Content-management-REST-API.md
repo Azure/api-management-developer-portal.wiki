@@ -3,7 +3,7 @@ The content of the portal is managed primarily by two endpoints content types an
 ## Content types
 A content type is an entity describing how a particular content item should look like: what is it, what fields does it have, their validation rules and constraints.
 
-By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Document*.
+By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Documents*.
 
 ### Get
 Retrieve all content types:
@@ -60,7 +60,7 @@ Response example:
 ```
 Filtering and ordering:
 ```
-GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
+GET /contentTypes/page/contentItems/about?$filter=contains(title,'about')&$orderby=title
 ```
 To learn more read [OData support]()
 
@@ -111,13 +111,13 @@ GET /contentTypes/page/contentItems?$filter=title eq 'about'
 
 A few other options:
 ```
-$filter=contains(title,'ab’)
+$filter=contains(title,'ab')
 ```
 ```
-$filter=startswith(title,'hom’)
+$filter=startswith(title,'hom')
 ```
 ```
-$filter=endswith(title,'me’)
+$filter=endswith(title,'me')
 ```
 
 ### Ordering
