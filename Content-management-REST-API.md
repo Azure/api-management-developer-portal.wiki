@@ -1,3 +1,5 @@
+# Content management REST API
+
 The content of the portal is managed primarily by two endpoints content types and content items.
 
 ## Content types
@@ -15,9 +17,7 @@ GET /contentTypes
 Manage a specific content type: 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
-```
 
-```
 {
    "id": "/subscriptions/{subscriptionId}/.../contentTypes/page",
    "type": "Microsoft.ApiManagement/service/contentTypes",
@@ -64,9 +64,10 @@ Filtering and ordering:
 ```
 GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
 ```
+To learn more read [OData support]()
 
 ### Create or update
-Manages a specific content item:
+Manage a specific content item:
 ```
 GET,PUT,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
 ```
@@ -97,4 +98,50 @@ Response example:
        }
    }
 }
+```
+
+## OData support
+Content management API supports a number of OData operations like filtering, ordering, selecting, expanding.
+
+### Filtering
+Allows to filter queried collection by one or more entity properties:
+
+Example:
+```
+GET /contentTypes/page/contentItems?$filter=title eq 'about'
+```
+
+A few other options:
+```
+$filter=contains(title,'ab’)
+```
+```
+$filter=startswith(title,'hom’)
+```
+```
+$filter=endswith(title,'me’)
+```
+
+### Ordering
+Allows ordering requested collection by a specific property of an entity.
+
+Example:
+```
+GET /contentTypes/page/contentItems?$orderby=en_us/title desc
+```
+
+### Selecting (coming soon)
+Allows to pick which properties of an entity to return in response:
+
+Example:
+```
+GET /contentTypes/page/contentItems?$select=en_us/title,en_us/keywords
+```
+
+### Expanding (coming soon)
+Allows to include an object referenced by a property:
+
+Example:
+```
+GET /contentTypes/page/contentItems/about?$expand=document
 ```
