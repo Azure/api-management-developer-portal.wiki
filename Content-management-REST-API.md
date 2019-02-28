@@ -1,4 +1,7 @@
-The content of the portal is managed primarily by two endpoints content types and content items.
+Content management API is just another endpoint in the Azure Management REST API. If you’re not familiar with it yet, please refer to the [documentation](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/api-management-rest).
+
+## Authentication
+Authentication for content management endpoints works exactly the same way as the rest of them: in order to accept a call, it requires Shared Access Signature. The process of obtaining and using this credential is described [here](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication).
 
 ## Content types
 A content type is an entity describing how a particular content item should look like: what is it, what fields does it have, their validation rules and constraints.
