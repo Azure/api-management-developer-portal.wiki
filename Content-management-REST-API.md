@@ -62,7 +62,7 @@ Filtering and ordering:
 ```
 GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
 ```
-To learn more read [OData support](#OData Support)
+To learn more read [OData support](#odata-support)
 
 ### Create or update
 Manage a specific content item:
