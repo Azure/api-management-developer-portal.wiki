@@ -7,6 +7,5 @@
 3. [[Advanced local development]]
 
 **Other**
-
-1. [[Content management REST API]]
-2. [[FAQ]]
+[[Content management REST API]]
+[[FAQ]]
