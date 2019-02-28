@@ -99,7 +99,7 @@ Response example:
            "keywords": "компания, о нас",
            "contentType": "../contentTypes/page",
            "contentTypeVersion": 3,
-           "permalink": "/es-sp/about",
+           "permalink": "/ru-ru/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        }
    }
