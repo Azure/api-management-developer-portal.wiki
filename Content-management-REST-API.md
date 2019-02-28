@@ -11,7 +11,7 @@ Retrieve all content types:
 GET /contentTypes
 ```
 
-### Create or update
+### Create or update (coming soon)
 Manage a specific content type: 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
@@ -62,7 +62,7 @@ Filtering and ordering:
 ```
 GET /contentTypes/page/contentItems/about?$filter=contains(title,'about’)&$orderby=title
 ```
-To learn more read [OData support](#odata-support)
+To learn more read [OData support]()
 
 ### Create or update
 Manage a specific content item:
