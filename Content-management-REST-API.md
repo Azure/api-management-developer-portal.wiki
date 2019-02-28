@@ -10,6 +10,14 @@ Retrieve all content types:
 ```
 GET /contentTypes
 ```
+Response example:
+```
+{
+    "value": [{ ... }, { ... }, { ... }],
+    "count": 8,
+    "nextLink": null
+}
+```
 
 ### Create or update (coming soon)
 Manage a specific content type: 
