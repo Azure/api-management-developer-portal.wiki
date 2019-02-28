@@ -3,7 +3,7 @@ The content of the portal is managed primarily by two endpoints content types an
 ## Content types
 A content type is an entity describing how a particular content item should look like: what is it, what fields does it have, their validation rules and constraints.
 
-By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog post*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Document*.
+By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Document*.
 
 ### Get
 Retrieve all content types:
