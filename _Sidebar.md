@@ -8,5 +8,5 @@
 
 **Other**
 
-[[Content management REST API]]
-[[FAQ]]
+1. [[Content management REST API]]
+2. [[FAQ]]
