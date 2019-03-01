@@ -169,10 +169,10 @@ npm run publish
 Use Azure CLI to upload the locally generated static files to a blob, and make them accessible to your visitors:
 
 ```sh
-az storage blob upload-batch --source dist/website --destination $web --account-name <account name> --account-key <account key>
+az storage blob upload-batch --source dist/website --destination $web --connection-string <account connection string>
 ```
 
-Replace the `<account name>` and `<account key>` with the information you specified in the `./src/config.publish.json` file.
+Replace `<account connection string>` with the connection string of your Storage Account. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file.
 
 ![API Management developer portal development - publish portal](media/readme-dev-upload.png)
 
