@@ -106,7 +106,7 @@ Create the media container:
 
 API Management instances do not have any data specific to the new developer portal, so you need to provision it manually.
 
-First, specify your API Management service name, the REST API access token, and the storage account connection string in the `scripts\generate.bat` file:
+First, specify the following parameters in the `scripts\generate.bat` file:
 
 ```sh
 set service_name="service name"
@@ -114,7 +114,11 @@ set access_token="SharedAccessSignature ..."
 set connection_string="DefaultEndpointsProtocol=..."
 ```
 
-`access_token` is the same value that you specified in the configuration files under the `managementApiAccessToken` parameter. `connection_string` is the connection string to the storage account, which will host media files.
+| Parameter name in `generate.bat` | Parameter description                | Notes                                                                                                                                                                                                               |
+|----------------------------------|--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `service_name`                   | API Management service name          |                                                                                                                                                                                                                     |
+| `access_token`                   | API Management REST API access token | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |
+| `connection_string`              | Storage Account connection string    | Connection string to the Storage Account, which will host media files. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file. |
 
 Then, execute the data generation script, which will upload content through [cURL]( https://curl.haxx.se/download.html) to the Management REST API:
 
