@@ -1,6 +1,9 @@
 New developer portal is a static web application that heavily relies on Content management API, which is just another endpoint in the Azure Management REST API. If you’re not familiar with it yet, please refer to the [documentation](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/api-management-rest).
 
-The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: “content types” and “content items”. Unlike classic CMSs that store the content in form of HTML, the developer portal outputs structured JSON where every element from page layout to a hyperlink has its well-defined contract.
+The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: “content types” and “content items”. These and other endpoints are accessible directly and through ARM API. See details below in subsequent sections.
+
+Unlike classic CMSs that store the content in form of HTML, the developer portal outputs structured JSON where every element from page layout to a hyperlink has its strictly-defined contract. This helps to fully abstract data from its presentation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates and enable many other features.
+
 
 ## Authentication
 Authentication for content management endpoints works exactly the same way as the rest of them. Therefore, in order to make a call, it requires you to have Shared Access Signature. The process of obtaining and using it is described [here](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication).
