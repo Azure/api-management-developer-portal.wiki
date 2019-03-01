@@ -1,3 +1,8 @@
+
+## How can I select a layout when creating a new page?
+
+A layout gets applied to a page by matching its URL template to the page's URL. For example, layout with a URL template of `/wiki/*` will be applied to every page with the `/wiki/` segment: `/wiki/getting-started`, `/wiki/styles`, etc.
+
 ## Why doesn't the interactive developer console work?
 
 It is likely related to CORS. The interactive console makes a client-side API request from the browser. You can resolve the CORS problem by adding [a CORS policy](https://docs.microsoft.com/azure/api-management/api-management-cross-domain-policies#CORS) on your API(s). You can either specify all the parameters manually (e.g., origin as https://contoso.com) or use a wildcard `*` value.
