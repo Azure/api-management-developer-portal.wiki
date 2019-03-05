@@ -1,4 +1,8 @@
 
+## Local development of my portal is no longer working...
+
+If your local version of the developer portal cannot save or retrieve information from the Storage Account or API Management instance, the SAS tokens may have expired. You can fix that by generating new tokens. For instructions, refer to **Step 2: Configure** from the [local development tutorial](Local-development.md).
+
 ## How can I select a layout when creating a new page?
 
 A layout gets applied to a page by matching its URL template to the page's URL. For example, layout with a URL template of `/wiki/*` will be applied to every page with the `/wiki/` segment: `/wiki/getting-started`, `/wiki/styles`, etc.
