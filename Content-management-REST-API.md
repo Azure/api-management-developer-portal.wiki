@@ -1,14 +1,14 @@
 
 New developer portal is a static web application that relies on *content management API*. *Content management API* is just another endpoint in the [Azure Management REST API](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/api-management-rest).
 
-The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: **content types** and **content items**. They are accessible directly as well as through the ARM API.
+The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: **content types** and **content items**. They are accessible through a direct API as well as through the ARM API.
 
-Unlike classic CMS'es, which store the content in HTML, the developer portal outputs structured JSON. Every element, from a page layout to a hyperlink, has a strictly-defined contract. This allows to:
+Unlike classic CMS's, which store the content in HTML, the developer portal outputs structured JSON. Every element, from a page layout to a hyperlink, has a strictly-defined contract. This allows for:
 
-- Fully abstract data from its presentation
-- Ensure content consistency
-- Avoid mixing different types of data
-- Build JSON-based ARM templates
+- Abstraction of data from its presentation
+- Content consistency
+- Data separation by type
+- Construction of JSON-based ARM templates
 - ... and more.
 
 ## Authentication
@@ -31,7 +31,7 @@ GET /contentTypes
 
 Response example:
 
-```json
+```
 {
     "value": [{ ... }, { ... }, { ... }],
     "count": 8,
@@ -43,7 +43,7 @@ Response example:
 
 Manage a content type:
 
-```json
+```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 
 {
@@ -80,13 +80,13 @@ Content item contains data described by a content type.
 
 Pull all content items of a content type:
 
-```json
+```
 GET /contentTypes/{contentTypeId}/contentItems
 ```
 
 Response example:
 
-```json
+```
 {
     "value": [{ ... }, { ... }, { ... }],
     "count": 100,
@@ -112,7 +112,7 @@ GET,PUT,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
 
 Response example:
 
-```json
+```
 {
    "id": "/subscriptions/{subscriptionId}/.../contentItems/about",
    "type": "Microsoft.ApiManagement/service/contentItems",
