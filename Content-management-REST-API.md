@@ -19,7 +19,7 @@ Retrieve all content types:
 GET /contentTypes
 ```
 Response example:
-```json
+```
 {
     "value": [{ ... }, { ... }, { ... }],
     "count": 8,
@@ -77,7 +77,7 @@ Pull all content items of specific content type:
 GET /contentTypes/{contentTypeId}/contentItems
 ```
 Response example:
-```json
+```
 {
     "value": [{ ... }, { ... }, { ... }],
     "count": 100,
@@ -96,7 +96,7 @@ Manage a specific content item:
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
 ```
 Response example:
-```json
+```
 {
    "id": "/subscriptions/{subscriptionId}/.../contentItems/about",
    "type": "Microsoft.ApiManagement/service/contentItems",
