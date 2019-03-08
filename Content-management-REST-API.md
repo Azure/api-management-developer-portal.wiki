@@ -43,17 +43,17 @@ Response example:
     "properties": {
         "title": {
             "title": "Title",
-            "description": "Display name for a page",
+            "description": "Page title. This property is included in SEO attributes.",
             "type": "string"
         },
         "description": {
             "title": "Description",
-            "description": "Description property.",
+            "description": "Page description. This property is included in SEO attributes.",
             "type": "string"
         },
         "keywords": {
             "title": "Keywords",
-            "description": "Description property.",
+            "description": "Page keywords. This property is included in SEO attributes.",
             "type": "string"
         },
         "content": {
