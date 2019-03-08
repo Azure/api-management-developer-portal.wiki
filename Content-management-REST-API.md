@@ -106,8 +106,6 @@ Response example:
            "title": "About",
            "description": "Short story about the company.",
            "keywords": "company, about",
-           "contentType": "../contentTypes/page",
-           "contentTypeVersion": 3,
            "permalink": "/en-us/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        },
@@ -115,8 +113,6 @@ Response example:
            "title": "О нас",
            "description": "Наша история.",
            "keywords": "компания, о нас",
-           "contentType": "../contentTypes/page",
-           "contentTypeVersion": 3,
            "permalink": "/ru-ru/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        }
