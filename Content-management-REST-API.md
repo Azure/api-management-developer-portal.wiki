@@ -58,7 +58,7 @@ Response example:
         },
         "content": {
             "description": "Document containing page content.",
-            "$ref": "/contentTypes/document/contentItems/aboutContent"
+            "$ref": "/contentTypes/document"
         }
     },
     "required": [
