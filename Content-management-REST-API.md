@@ -35,7 +35,6 @@ GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 Response example:
 ```json
 {
-    "$schema": "http://json-schema.org/draft-07/schema#",
     "id": "/contentTypes/page",
     "title": "Page",
     "description": "A regular page",
