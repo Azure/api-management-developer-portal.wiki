@@ -55,15 +55,10 @@ Response example:
             "title": "Keywords",
             "description": "Page keywords. This property is included in SEO attributes.",
             "type": "string"
-        },
-        "content": {
-            "description": "Document containing page content.",
-            "$ref": "/contentTypes/document"
         }
     },
     "required": [
-        "title",
-        "content"
+        "title"
     ]
 }
 ```
