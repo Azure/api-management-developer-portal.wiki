@@ -35,30 +35,39 @@ GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 Response example:
 ```json
 {
+    "$schema": "http://json-schema.org/draft-07/schema#",
     "id": "/contentTypes/page",
     "title": "Page",
     "description": "A regular page",
     "type": "Microsoft.ApiManagement/service/contentTypes",
     "properties": {
-        "title": {
-            "title": "Title",
-            "description": "Page title. This property is included in SEO attributes.",
-            "type": "string"
-        },
-        "description": {
-            "title": "Description",
-            "description": "Page description. This property is included in SEO attributes.",
-            "type": "string"
-        },
-        "keywords": {
-            "title": "Keywords",
-            "description": "Page keywords. This property is included in SEO attributes.",
-            "type": "string"
+        "en-us": {
+            "properties": {
+                "title": {
+                    "title": "Title",
+                    "description": "Page title. This property is included in SEO attributes.",
+                    "type": "string",
+                    "indexed": true
+                },
+                "description": {
+                    "title": "Description",
+                    "description": "Page description. This property is included in SEO attributes.",
+                    "type": "string",
+                    "indexed": true
+                },
+                "keywords": {
+                    "title": "Keywords",
+                    "description": "Page keywords. This property is included in SEO attributes.",
+                    "type": "string",
+                    "indexed": true
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "title"
+            ]
         }
-    },
-    "required": [
-        "title"
-    ]
+    }
 }
 ```
 
