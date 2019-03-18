@@ -96,14 +96,14 @@ Response example:
    "type": "Microsoft.ApiManagement/service/contentItems",
    "name": "about",
    "properties": {
-       "en_us": {
+       "en-us": {
            "title": "About",
            "description": "Short story about the company.",
            "keywords": "company, about",
            "permalink": "/en-us/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        },
-       "ru_ru": {
+       "ru-ru": {
            "title": "О нас",
            "description": "Наша история.",
            "keywords": "компания, о нас",
