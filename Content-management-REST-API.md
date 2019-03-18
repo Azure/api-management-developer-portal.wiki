@@ -40,7 +40,7 @@ Response example:
     "description": "A regular page",
     "type": "Microsoft.ApiManagement/service/contentTypes",
     "properties": {
-        "en-us": {
+        "en_us": {
             "properties": {
                 "title": {
                     "title": "Title",
@@ -104,14 +104,14 @@ Response example:
    "type": "Microsoft.ApiManagement/service/contentItems",
    "name": "about",
    "properties": {
-       "en-us": {
+       "en_us": {
            "title": "About",
            "description": "Short story about the company.",
            "keywords": "company, about",
-           "permalink": "/en-us/about",
+           "permalink": "/en_us/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        },
-       "ru-ru": {
+       "ru_ru": {
            "title": "О нас",
            "description": "Наша история.",
            "keywords": "компания, о нас",
