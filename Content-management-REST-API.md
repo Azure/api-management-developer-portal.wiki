@@ -115,7 +115,7 @@ Response example:
            "title": "О нас",
            "description": "Наша история.",
            "keywords": "компания, о нас",
-           "permalink": "/ru-ru/about",
+           "permalink": "/ru_ru/about",
            "documentId": ".../contentTypes/document/contentItems/{documentId}"
        }
    }
