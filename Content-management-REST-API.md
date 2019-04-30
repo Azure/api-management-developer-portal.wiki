@@ -36,35 +36,61 @@ Response example:
 ```json
 {
     "id": "/contentTypes/page",
-    "title": "Page",
-    "description": "A regular page",
     "type": "Microsoft.ApiManagement/service/contentTypes",
+    "name": "page",
     "properties": {
-        "en_us": {
+        "title": "Page",
+        "description": "A regular page",
+        "version": "1.0.0",
+        "schema": {
             "properties": {
-                "title": {
-                    "title": "Title",
-                    "description": "Page title. This property is included in SEO attributes.",
-                    "type": "string",
-                    "indexed": true
-                },
-                "description": {
-                    "title": "Description",
-                    "description": "Page description. This property is included in SEO attributes.",
-                    "type": "string",
-                    "indexed": true
-                },
-                "keywords": {
-                    "title": "Keywords",
-                    "description": "Page keywords. This property is included in SEO attributes.",
-                    "type": "string",
-                    "indexed": true
+                "en_us": {
+                    "$ref": "#/definitions/metadata"
                 }
             },
             "additionalProperties": false,
-            "required": [
-                "title"
-            ]
+            "definitions": {
+                "metadata": {
+                    "type": "object",
+                    "properties": {
+                        "title": {
+                            "title": "Title",
+                            "description": "Page title. This property gets included in SEO attributes.",
+                            "type": "string",
+                            "indexed": true
+                        },
+                        "description": {
+                            "title": "Description",
+                            "description": "Page description. This property gets included in SEO attributes.",
+                            "type": "string",
+                            "indexed": true
+                        },
+                        "keywords": {
+                            "title": "Keywords",
+                            "description": "Page keywords. This property gets included in SEO attributes.",
+                            "type": "string",
+                            "indexed": true
+                        },
+                        "permalink": {
+                            "title": "Permalink",
+                            "description": "Page permalink, e.g. '/about'.",
+                            "type": "string",
+                            "indexed": true
+                        },
+                        "documentId": {
+                            "title": "Document ID",
+                            "description": "Reference to page content document.",
+                            "type": "string"
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "title",
+                        "permalink",
+                        "documentId"
+                    ]
+                }
+            }
         }
     }
 }
@@ -98,7 +124,7 @@ Manage a specific content item:
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
 ```
 Response example:
-```
+```json
 {
    "id": "/subscriptions/{subscriptionId}/.../contentItems/about",
    "type": "Microsoft.ApiManagement/service/contentItems",
