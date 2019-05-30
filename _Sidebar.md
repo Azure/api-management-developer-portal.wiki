@@ -4,7 +4,7 @@
 
 1. [[Portal components]]
 2. [[Self-hosting the portal]]
-3. [[Self-hosting the portal (alternatives)]]
+3. [[Alternative processes for self-hosted portal]]
 
 **Other**
 

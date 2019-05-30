@@ -11,4 +11,4 @@ Get started with the self-hosted developer portal by following the documentation
 
 1. [[Portal components]] - architectural overview of the developer portal.
 2. [[Self-hosting the portal]] - how to set up a local development environment and deploy a self-hosted developer portal.
-3. [[Self-hosting the portal (alternatives)]] - overview of alternative solutions, which could be used for self-hosting the portal.
+3. [[Alternative processes for self-hosted portal]] - overview of alternative solutions, which could be used for self-hosting the portal.
