@@ -186,4 +186,4 @@ Your website is now live under the hostname specified in your Azure Storage prop
 
 ## Next steps
 
-Learn about [[Self-hosted portal advanced]].
+Learn about [[Self-hosting the portal (alternatives)]].

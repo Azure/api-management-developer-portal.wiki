@@ -3,8 +3,8 @@
 **Getting started**
 
 1. [[Portal components]]
-2. [[Self-hosted portal]]
-3. [[Self-hosted portal advanced]]
+2. [[Self-hosting the portal]]
+3. [[Self-hosting the portal (alternatives)]]
 
 **Other**
 

@@ -25,4 +25,4 @@ The portal is based on our own fork of the [Paperbits framework](http://paperbit
 
 ## Next steps
 
-Learn about [[Self-hosted portal]].
+Learn about [[Self-hosting the portal]].
