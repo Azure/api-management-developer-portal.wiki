@@ -22,6 +22,8 @@ cd api-management-developer-portal
 npm install
 ```
 
+Note: If you wish to have the best experience with the developer portal, you should **always merge updates from our original repository to your fork**.
+
 ## Step 2: Configure
 
 The developer portal requires API Management's REST API to manage the content and a blob storage to host uploaded files (e.g., images).

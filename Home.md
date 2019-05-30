@@ -16,5 +16,5 @@ We will maintain [our Github repository](https://github.com/Azure/api-management
 Get started with the portal by following our tutorials:
 
 1. [[Portal components]] - architectural overview of the developer portal.
-2. [[Local development]] - how to set up local development environment, edit the portal, and publish it online.
-3. [[Advanced local development]] - overview of the advanced solutions for the developer portal.
+2. [[Self-hosted portal]] - how to set up a local development environment and deploy a self-hosted developer portal.
+3. [[Self-hosted portal advanced]] - overview of the advanced solutions for the self-hosted portal.
