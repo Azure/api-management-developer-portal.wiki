@@ -3,8 +3,8 @@
 **Getting started**
 
 1. [[Portal components]]
-2. [[Local development]]
-3. [[Advanced local development]]
+2. [[Self-hosted portal]]
+3. [[Self-hosted portal advanced]]
 
 **Other**
 
