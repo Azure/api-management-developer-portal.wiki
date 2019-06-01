@@ -1,6 +1,8 @@
 In this section, we describe how to setup your local development environment, carry out changes in the developer portal, and publish them. We discuss alternatives for the recommended workflow in the next section.
 
-**You can also watch a [video version of this tutorial](https://aka.ms/apimportalvideotutorial), where we spend more time explaining the functionality of the visual editor.**
+**You can also watch a [video version of this tutorial](https://aka.ms/apimportalvideotutorial).**
+
+The above video doesn't show the latest capabilities of the visual editor of the new portal. [This video tutorial](https://aka.ms/apimdevportal/tutorial) for the portal's managed version contains more up-to-date references to the visual editor.
 
 ## Requirements
 
