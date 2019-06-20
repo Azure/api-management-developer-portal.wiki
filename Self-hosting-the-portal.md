@@ -146,7 +146,7 @@ npm start
 
 It will automatically open the default browser with your local developer portal instance. The default address is `http://localhost:8080`, but the port can change if `8080` is already occupied.
 
-**Currently, the portal works only in the Google Chrome browser.**
+**The portal has been tested only in the Google Chrome browser. Full cross-browser compatibility [is planned for general availability release](https://github.com/Azure/api-management-developer-portal/issues/89).**
 
 Any changes to the codebase of the project will trigger a rebuild, and refresh your browser window.
 
