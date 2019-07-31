@@ -8,6 +8,17 @@ You need to provide the required parameters to run the script: management API en
 
 If a portal is self-hosted, provide the connection string of the Storage Account specified in the `config.design.json` file. If a portal is managed, refer to [this article](Retrieve-managed-portal-storage-account) for instructions on retrieving the connection string.
 
+## Execution
+
+The script performs the following steps:
+
+1. Capture the content of the source portal (excl. media)
+1. Remove all the content of the target portal (incl. media)
+   **WARNING**: you may want to consider performing a backup of the target portal before running the script.
+1. Upload the content of the source portal to the target portal (excl. media)
+1. Download the media files from the source portal
+1. Upload the media files to the target portal
+
 ## Post-execution
 
 After the script is successfully executed, the target API Management service should contain the same portal content as the source service. Although you'll be able to see it as an administrator, the script doesn't publish the portal of the target service to external visitors.
