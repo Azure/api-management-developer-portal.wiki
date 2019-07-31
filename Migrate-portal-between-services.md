@@ -14,7 +14,9 @@ The script performs the following steps:
 
 1. Capture the content of the source portal (excl. media)
 1. Remove all the content of the target portal (incl. media) 
+
    **WARNING**: you may want to consider performing a backup of the target portal before running the script.
+
 1. Upload the content of the source portal to the target portal (excl. media)
 1. Download the media files from the source portal
 1. Upload the media files to the target portal
