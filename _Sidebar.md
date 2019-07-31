@@ -6,8 +6,12 @@
 1. [[Self-hosting the portal]]
 1. [[Alternative processes for self-hosted portal]]
 
+**DevOps**
+
+1. [[Migrate portal between services]]
+1. [[Retrieve managed portal storage account]]
+1. [[Content management REST API]]
+
 **Other**
 
-1. [[Content management REST API]]
-1. [[Managed portal storage account]]
 1. [[FAQ]]
