@@ -37,7 +37,7 @@ The developer portal requires API Management's REST API to manage the content an
    "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
    "managementApiVersion": "2018-06-01-preview",
    "managementApiAccessToken": "SharedAccessSignature ...",
-   "blobStorageContainer": "media",
+   "blobStorageContainer": "content",
    "blobStorageUrl": "https://<account>.blob.core.windows.net?st=...",
    "environment": "development"
 }
@@ -55,7 +55,7 @@ The developer portal requires API Management's REST API to manage the content an
    "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
    "managementApiVersion": "2018-06-01-preview",
    "managementApiAccessToken": "SharedAccessSignature ...",
-   "blobStorageContainer": "media",
+   "blobStorageContainer": "content",
    "blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=...",
    "environment": "publishing"
 }
@@ -102,7 +102,7 @@ Create the media container:
 
 1. Navigate to your Storage Account in the Azure portal and click on *Storage Explorer* from the menu on the left.
 1. Right click on *Blob containers* and select *Create blob container*.
-1. Type in the name you specified in the `config.publish.json` in the `blobStorageContainer` field (default: `media`).
+1. Type in the name you specified in the `config.publish.json` in the `blobStorageContainer` field (default: `content`).
 1. Leave the access level as *Private*.
 1. Click *OK*.
 
