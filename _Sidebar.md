@@ -4,7 +4,6 @@
 
 1. [[Portal components]]
 1. [[Self-hosting the portal]]
-1. [[Alternative processes for self-hosted portal]]
 
 **DevOps**
 
@@ -14,4 +13,5 @@
 
 **Other**
 
+1. [[Alternative processes for self-hosted portal]]
 1. [[FAQ]]

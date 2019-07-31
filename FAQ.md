@@ -2,7 +2,7 @@ The following article addresses frequently asked questions about the self-hosted
 
 ## Local development of my portal is no longer working...
 
-If your local version of the developer portal cannot save or retrieve information from the Storage Account or API Management instance, the SAS tokens may have expired. You can fix that by generating new tokens. For instructions, refer to **Step 2: Configure** from the [local development tutorial](Local-development.md).
+If your local version of the developer portal cannot save or retrieve information from the Storage Account or API Management instance, the SAS tokens may have expired. You can fix that by generating new tokens. For instructions, refer to **Step 2: Configure** from the [self-hosted portal tutorial](Self-hosting-the-portal).
 
 ## How can I clear the theme I provisioned to my API Management instance?
 
@@ -14,4 +14,4 @@ cd scripts
 cd ..
 ```
 
-Don't forget to provide required parameters in the `cleanup.bat` file.
+Don't forget to provide the required parameters in the `cleanup.bat` file.

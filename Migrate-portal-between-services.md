@@ -4,7 +4,7 @@ To simplify automation of this process, we've prepared [the *migrate.bat* script
 
 ## Configuration in migrate.bat
 
-You need to provide the required parameters to run the script, which include endpoint, SAS tokens, and Storage Account connection strings for your source and target services.
+You need to provide the required parameters to run the script: management API endpoints, SAS tokens, and Storage Account connection strings for both source and target API Management services.
 
 If a portal is self-hosted, provide the connection string of the Storage Account specified in the `config.design.json` file. If a portal is managed, refer to [this article](Retrieve-managed-portal-storage-account) for instructions on retrieving the connection string.
 
