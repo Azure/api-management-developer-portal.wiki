@@ -1,4 +1,4 @@
-The following article addresses frequently asked questions about the self-hosted version of the portal. For more general FAQ, please refer to [the official Azure documentation](https://aka.ms/apimdocs/portal).
+The following article addresses frequently asked questions about the self-hosted version of the portal. For general FAQ, please refer to [the official Azure documentation](https://aka.ms/apimdocs/portal).
 
 ## Local development of my portal is no longer working...
 
