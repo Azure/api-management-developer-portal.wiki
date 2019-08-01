@@ -4,7 +4,7 @@
 
 1. [[Portal components]]
 1. [[Self-hosting the portal]]
-1. [[Move-from-managed-to-self--hosted]]
+1. [[Move from managed to self-hosted]]
 
 **DevOps**
 
