@@ -4,7 +4,7 @@ To simplify automation of this process, we've prepared [the *migrate.bat* script
 
 The subsections below describe how to setup the script, what actions it performs, and what to do after it's executed.
 
-## Pre-execution - configuration
+## Pre-execution - configure
 
 You need to provide the required parameters to run the script: management API endpoints, SAS tokens, and Storage Account connection strings for both source and target API Management services.
 
