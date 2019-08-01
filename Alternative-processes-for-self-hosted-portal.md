@@ -77,4 +77,4 @@ curl -X POST https://<function app name>.azurewebsites.net/api/publish
 
 Although in the previous section we suggested using Azure Storage Account as a hosting for your website, you can publish the files through any solution, including hosting providers.
 
-You can also front the files with a Content Delivery Network (CDN) to reduce page loading times. We recommend using [Azure CDN](https://azure.microsoft.com/en-us/services/cdn/).
+You can also front the files with a Content Delivery Network (CDN) to reduce page loading times. We recommend using [Azure CDN](https://azure.microsoft.com/services/cdn/).
