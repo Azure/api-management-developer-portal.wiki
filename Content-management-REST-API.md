@@ -1,4 +1,4 @@
-New developer portal is a static web application that heavily relies on Content management API, which is just another endpoint in the Azure Management REST API. If you’re not familiar with it yet, please refer to the [documentation](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest).
+New developer portal is a static web application that heavily relies on Content management API, which is just another endpoint in the Azure API Management REST API. If you’re not familiar with it yet, please refer to the [documentation](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest).
 
 The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: “content types” and “content items”. These and other endpoints are accessible directly and through ARM API. See details below in subsequent sections.
 
@@ -176,7 +176,7 @@ Content management API supports a number of OData operations like filtering, ord
 
 ### Filtering
 
-Allows to filter queried collection by one or more entity properties:
+Allows to filter queried collection by one or more entity properties.
 
 Example:
 
@@ -210,7 +210,7 @@ GET /contentTypes/page/contentItems?$orderby=en_us/title desc
 
 ### Selecting (coming soon)
 
-Allows to pick which properties of an entity to return in response:
+Allows to pick which properties of an entity to return in response.
 
 Example:
 
@@ -220,7 +220,7 @@ GET /contentTypes/page/contentItems?$select=en_us/title,en_us/keywords
 
 ### Expanding (coming soon)
 
-Allows to include an object referenced by a property:
+Allows to include an object referenced by a property.
 
 Example:
 
