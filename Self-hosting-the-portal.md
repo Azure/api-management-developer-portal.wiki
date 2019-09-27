@@ -24,7 +24,7 @@ cd api-management-developer-portal
 npm install
 ```
 
-Note: If you wish to have the best experience with the developer portal, you should **always merge updates from our original repository to your fork**.
+Note: If you wish to have the best experience with the developer portal, you should **always use the latest [GitHub release](https://github.com/Azure/api-management-developer-portal/releases) and keep updating your fork**. The `master` branch of this repository is used for daily development purposes and may contain unstable version of the software.
 
 ## Step 2: Configure
 
