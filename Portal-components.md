@@ -13,7 +13,7 @@ The portal components can be logically divided into two categories: *code* and *
 
 - Pages - for example, landing page, API tutorials, blog posts.
 - Media - images, animations and other file-based content.
-- Layouts - structure of page, including placement of widgets.
+- Layouts - templates, which are matched against a URL and define how pages are displayed.
 - Styles - values for styling definitions, e.g. fonts, colors, borders.
 - Settings - configuration, e.g. favicon, website metadata.
 
@@ -21,7 +21,7 @@ The portal components can be logically divided into two categories: *code* and *
 
 *API Management data* includes entities such as APIs, Operations, Products, Subscriptions.
 
-The portal is based on our own fork of the [Paperbits framework](http://paperbits.io/). We extended the original Paperbits functionality to provide API Management-specific widgets (e.g., a list of APIs, Products). We also implemented a connector to an API Management instance for saving and retrieving content (e.g., pages, configuration, styling).
+The portal is based on our own fork of the [Paperbits framework](http://paperbits.io/). We extended the original Paperbits functionality to provide API Management-specific widgets (e.g., a list of APIs, a list of Products). We also implemented a connector to an API Management instance for saving and retrieving content (e.g., pages, configuration, styling).
 
 ## Next steps
 
