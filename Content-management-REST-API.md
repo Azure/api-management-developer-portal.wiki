@@ -33,13 +33,18 @@ Response example:
 }
 ```
 
-### Create or update (coming soon)
+### Create or update
 
 Manage a specific content type:
 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
 ```
+
+Note:
+
+- You can't perform operations other than GET on the built-in content types
+- Custom content types ids need to start with the `c-` prefix
 
 Response example:
 
