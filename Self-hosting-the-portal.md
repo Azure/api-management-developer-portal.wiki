@@ -72,11 +72,13 @@ The developer portal requires API Management's REST API to manage the content an
 {
    "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
    "managementApiVersion": "2018-06-01-preview",
-   "environment": "runtime"
+   "environment": "runtime",
+   "devPortalUrl": "https://<service-name>.developer.azure-api.net"
 }
 ```
 
 1. Replace `<service-name>` in `"managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/contoso-api`. You don't need to replace the `xxx...x` strings.
+1. Replace `<service-name>` in `"devPortalUrl": "https://<service-name>.developer.azure-api.net"` with the name of your API Management instance. This setting is used for configuring the captcha handler.
 
 ### Storage Account
 
