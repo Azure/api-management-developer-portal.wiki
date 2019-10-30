@@ -1,30 +1,29 @@
-In this section, we describe how to setup your local development environment, carry out changes in the developer portal, and publish them. We discuss alternatives for the recommended workflow in the next section.
-
-**You can also watch a [video version of this tutorial](https://aka.ms/apimportalvideotutorial).**
-
-The above video doesn't show the latest capabilities of the visual editor of the new portal. [This video tutorial](https://aka.ms/apimdevportal/tutorial) for the portal's managed version contains more up-to-date references to the visual editor.
+In this tutorial, we describe how to setup your local development environment, carry out changes in the developer portal, and publish and deploy them to an Azure Storage Account.
 
 ## Requirements
 
 To set up a local development environment, you need to have:
 
 - API Management instance. If you don't have one, [follow this tutorial](https://docs.microsoft.com/azure/api-management/get-started-create-service-instance).
-- Storage Account. Storage Account needs to have [the static websites feature](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website) enabled. You can [create a new Storage Account in Azure](https://docs.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal).
-- Git on your machine. You can install it by following [this tutorial](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-- Node.js (LTS version, `v10.15.0` or later) and npm on your machine. You can install them by following [this tutorial](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
-- [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest).
+- Storage Account with [the static websites feature](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website) enabled. Learn [how to create a new Storage Account in Azure](https://docs.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal).
+- Git on your machine. Install it by following [this Git tutorial](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+- Node.js (LTS version, `v10.15.0` or later) and npm on your machine. Follow [this tutorial](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) to install them.
+- Azure CLI. Follow [the Azure CLI installation steps](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest).
 
 ## Step 1: Setup local environment
 
-From your console window, clone apim-dev-portal repository from GitHub and install npm packages:
+Clone the repository, switch to the latest developer portal release, and install npm packages.
+
+Before you run the code below, check the current release tag in the [Releases section of the repository](https://github.com/Azure/api-management-developer-portal/releases) and replace the sample `v10.10.10` value below with it.
 
 ```sh
 git clone https://github.com/Azure/api-management-developer-portal.git
 cd api-management-developer-portal
+git checkout v10.10.10
 npm install
 ```
 
-Note: If you wish to have the best experience with the developer portal, you should **always use the latest [GitHub release](https://github.com/Azure/api-management-developer-portal/releases) and keep updating your fork**. The `master` branch of this repository is used for daily development purposes and may contain unstable version of the software.
+Note: If you wish to have the best experience with the developer portal, always use the latest [GitHub release](https://github.com/Azure/api-management-developer-portal/releases) and keep updating your fork. The `master` branch of this repository is used for daily development purposes and contains unstable version of the software.
 
 ## Step 2: Configure
 
@@ -34,12 +33,15 @@ The developer portal requires API Management's REST API to manage the content an
 
 ```json
 {
-   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-   "managementApiVersion": "2018-06-01-preview",
-   "managementApiAccessToken": "SharedAccessSignature ...",
-   "blobStorageContainer": "content",
-   "blobStorageUrl": "https://<account>.blob.core.windows.net?st=...",
-   "environment": "development"
+  "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
+  "managementApiVersion": "2018-06-01-preview",
+  "managementApiAccessToken": "SharedAccessSignature ...",
+  "managementApiUserId": "1",
+  "blobStorageContainer": "content",
+  "blobStorageUrl": "https://<account>.blob.core.windows.net?st=...",
+  "environment": "development",
+  "backendUrl": "https://<service-name>.developer.azure-api.net",
+  "useHipCaptcha": false
 }
 ```
 
@@ -47,38 +49,39 @@ The developer portal requires API Management's REST API to manage the content an
 1. [Enable the direct REST API access](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication#ManuallyCreateToken) to your API Management instance. Copy the generated token and place it in the `"managementApiAccessToken": "SharedAccessSignature ..."` parameter.
 1. `"blobStorageContainer"` specifies the container your media files will be uploaded to during local development. You can keep the default value, or adjust it.
 1. Navigate to your Storage Account in the Azure portal. Choose the *Shared access signature* section and generate a blob service SAS URL. Paste this URL in `"blobStorageUrl": "https://<account>.blob.core.windows.net?st=..."`.
+1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.management.azure-api.net"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net`.
+1. Don't set the `"useHipCaptcha"` to true. The next tutorial [[Self-hosting the backend]] explains why captcha doesn't work with the self-hosted portal.
 
 ### File `./src/config.publish.json`
 
 ```json
 {
-   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-   "managementApiVersion": "2018-06-01-preview",
-   "managementApiAccessToken": "SharedAccessSignature ...",
-   "blobStorageContainer": "content",
-   "blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=...",
-   "environment": "publishing"
+  "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
+  "managementApiVersion": "2018-06-01-preview",
+  "managementApiAccessToken": "SharedAccessSignature...",
+  "blobStorageContainer": "content",
+  "blobStorageConnectionString": "DefaultEndpointsProtocol=...",
+  "environment": "publishing",
+  "useHipCaptcha": false
 }
 ```
 
-1. Replace `<service-name>` in `"managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/contoso-api`. You don't need to replace the `xxx...x` strings.
-1. Copy the `"managementApiAccessToken": "SharedAccessSignature ..."` parameter from the previous configuration file.
+1. Copy and paste the `"managementApiUrl"`, `"managementApiAccessToken"`, and `"blobStorageContainer"` values from the previous configuration file.
 1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
-1. `"blobStorageContainer"` should have the same value as in the `./src/config.design.json` file.
 
 ### File `./src/config.runtime.json`
 
 ```json
 {
-   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-   "managementApiVersion": "2018-06-01-preview",
-   "environment": "runtime",
-   "devPortalUrl": "https://<service-name>.developer.azure-api.net"
+  "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
+  "managementApiVersion": "2018-06-01-preview",
+  "environment": "runtime",
+  "backendUrl": "https://<service-name>.developer.azure-api.net"
 }
 ```
 
-1. Replace `<service-name>` in `"managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/contoso-api`. You don't need to replace the `xxx...x` strings.
-1. Replace `<service-name>` in `"devPortalUrl": "https://<service-name>.developer.azure-api.net"` with the name of your API Management instance. This setting is used for configuring the captcha handler.
+1. Copy and paste the `"managementApiUrl"` value from the previous configuration file.
+1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.developer.azure-api.net"` with the name of your API Management instance. We will explain this setting in the next tutorial [[Self-hosting the backend]].
 
 ### Storage Account
 
@@ -110,31 +113,32 @@ Create the media container:
 
 ## Step 3: Provision the default template
 
-API Management instances do not have any data specific to the new developer portal, so you need to provision it manually.
+API Management service does not contain any portal content by default, so you need to provision it manually.
 
 First, specify the following parameters in the `scripts\generate.bat` file:
 
 ```sh
-set service_name="service name"
+set management_endpoint="<service-name>.management.azure-api.net"
 set access_token="SharedAccessSignature ..."
-set connection_string="DefaultEndpointsProtocol=..."
+set storage_connection_string="DefaultEndpointsProtocol=..."
 ```
 
-| Parameter name in `generate.bat` | Parameter description                | Notes                                                                                                                                                                                                               |
-|----------------------------------|--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `service_name`                   | API Management service name          |                                                                                                                                                                                                                     |
-| `access_token`                   | API Management REST API access token | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |
-| `connection_string`              | Storage Account connection string    | Connection string to the Storage Account, which will host media files. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file. |
+| Parameter name in `generate.bat` | Parameter description                                  | Notes                                                                                                                                                                                                               |
+|----------------------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `management_endpoint`            | API Management direct API endpoint                     |                                                                                                                                                                                                                     |
+| `access_token`                   | API Management REST API access token                   | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |
+| `storage_connection_string`      | Storage Account connection string                      | Connection string to the Storage Account, which will host media files. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file. |
+| `data_file`                      | Location of the file with the default content.         | You don't need to change this value.                                                                                                                                                                                |
+| `media_folder`                   | Location of the folder with the default media content. | You don't need to change this value.                                                                                                                                                                                |
 
-Then, execute the data generation script, which will upload content through [cURL]( https://curl.haxx.se/download.html) to the Management REST API:
+
+Execute the data generation script, which will upload content through [cURL]( https://curl.haxx.se/download.html) through the REST API:
 
 ```sh
 cd scripts
 .\generate.bat
 cd ..
 ```
-
-If you're having troubles running the script, make sure the file is an executable and that you have permissions to run it.
 
 ## Step 4: Run the portal
 
@@ -146,17 +150,11 @@ Execute the command:
 npm start
 ```
 
-It will automatically open the default browser with your local developer portal instance. The default address is `http://localhost:8080`, but the port can change if `8080` is already occupied.
-
-**The portal has been tested only in the Google Chrome browser. Full cross-browser compatibility [is planned for general availability release](https://github.com/Azure/api-management-developer-portal/issues/89).**
-
-Any changes to the codebase of the project will trigger a rebuild, and refresh your browser window.
+It will automatically open the default browser with your local developer portal instance. The default address is `http://localhost:8080`, but the port can change if `8080` is already occupied. Any changes to the codebase of the project will trigger a rebuild and refresh your browser window.
 
 ## Step 5: Edit through the visual editor
 
-You can customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. If you have troubles figuring out the visual editor, check out the [video version of this tutorial](https://aka.ms/apimportalvideotutorial?t=449), where we explain its functionality.
-
-Every change will be automatically saved in your API Management instance in real-time. The next versions of the portal will feature *undo* functionality to allow you to revert accidental changes.
+Customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. Refer to [the Azure documentation tutorial for the managed version of the portal](https://aka.ms/apimdocs/customizeportal), which covers the basics of the administrative user interface and lists recommended changes.
 
 ![API Management developer portal development - save content](media/readme-dev-save.png)
 
@@ -175,10 +173,10 @@ npm run publish
 Use Azure CLI to upload the locally generated static files to a blob, and make them accessible to your visitors:
 
 ```sh
-az storage blob upload-batch --source dist/website --destination $web --connection-string <account connection string>
+az storage blob upload-batch --source dist/website --destination $web --connection-string <account-connection-string>
 ```
 
-Replace `<account connection string>` with the connection string of your Storage Account. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file.
+Replace `<account-connection-string>` with the connection string of your Storage Account. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file.
 
 ![API Management developer portal development - publish portal](media/readme-dev-upload.png)
 
