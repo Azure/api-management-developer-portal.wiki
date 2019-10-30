@@ -1,16 +1,20 @@
 ## Edit content through files, not visual editor
 
-In the previous section we described the workflow of editing content and customizing the portal through the built-in visual editor. You can also use REST API to fetch the underlying data files, edit them directly in a text editor, and upload new versions through API calls.
+In the [self-hosting tutorial](Self-hosting-the-portal.md) we described the workflow of editing content and customizing the portal through the built-in visual editor. You can also use REST API to fetch the underlying data files, edit them directly in a text editor, and upload new versions through API calls.
 
 ## Bring your own CMS
 
-Portal-specific data (e.g., pages) of a standard developer portal is retrieved from, saved to, and stored in an API Management instance.
+By default, portal's content (e.g., pages) is retrieved from, saved to, and stored in an API Management service.
 
-You can configure your portal deployment to use a different data source. For example, you may leverage a headless CMS to manage your your content.  
+You can configure your portal deployment to use a different data source - for example, a headless CMS to manage your content. 
+
+Examples on how to achieve that are coming soon.
 
 ## Build for production
 
-When development is complete, you may want to prepare the production build (bundle the files, exclude source maps, etc.). Create a bundle in the `./dist/designer` directory by running this command:
+If you would like to host the development environment of the portal online for collaboration purposes, use production builds of the designer and the publisher. Production builds bundle the files, exclude source maps, etc.
+
+Create a bundle in the `./dist/designer` directory by running the command:
 
 ```sh
 npm run build-designer
@@ -18,7 +22,7 @@ npm run build-designer
 
 The result is a single page application, so you can still deploy it to a static web host, e.g. Azure Blob Storage Static Website.
 
-Similarly, you can place a compiled and optimized publisher in the `./dist/publisher` folder:
+Similarly, place a compiled and optimized publisher in the `./dist/publisher` folder:
 
 ```sh
 npm run build-publisher
@@ -75,6 +79,6 @@ curl -X POST https://<function app name>.azurewebsites.net/api/publish
 
 ## Hosting and CDN
 
-Although in the previous section we suggested using Azure Storage Account as a hosting for your website, you can publish the files through any solution, including hosting providers.
+Although in the previous section we suggested using Azure Storage Account as a hosting for your website, you can publish the files through any solution, including services of hosting providers.
 
 You can also front the files with a Content Delivery Network (CDN) to reduce page loading times. We recommend using [Azure CDN](https://azure.microsoft.com/services/cdn/).

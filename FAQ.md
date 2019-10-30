@@ -4,7 +4,7 @@ The following article addresses frequently asked questions about the self-hosted
 
 If your local version of the developer portal cannot save or retrieve information from the Storage Account or API Management instance, the SAS tokens may have expired. You can fix that by generating new tokens. For instructions, refer to **Step 2: Configure** from the [self-hosted portal tutorial](Self-hosting-the-portal).
 
-## How can remove the content provisioned to my API Management service?
+## How can I remove the content provisioned to my API Management service?
 
 Provide the required parameters in the `scripts/cleanup.bet` script and execute it:
 
