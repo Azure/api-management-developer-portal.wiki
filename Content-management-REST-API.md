@@ -209,23 +209,3 @@ Example:
 ```
 GET /contentTypes/page/contentItems?$orderby=en_us/title desc
 ```
-
-### Selecting (coming soon)
-
-Select entity's properties to be returned in the response.
-
-Example:
-
-```
-GET /contentTypes/page/contentItems?$select=en_us/title,en_us/keywords
-```
-
-### Expanding (coming soon)
-
-Include an object referenced by a property.
-
-Example:
-
-```
-GET /contentTypes/page/contentItems/about?$expand=document
-```
