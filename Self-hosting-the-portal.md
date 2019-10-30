@@ -154,7 +154,7 @@ It will automatically open the default browser with your local developer portal 
 
 ## Step 5: Edit through the visual editor
 
-Customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. Refer to [the Azure documentation tutorial for the managed version of the portal](https://aka.ms/apimdocs/customizeportal), which covers the basics of the administrative user interface and lists recommended changes.
+Customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. Refer to [the Azure documentation tutorial for the managed version of the portal](https://aka.ms/apimdocs/customizeportal), which covers the basics of the administrative user interface and lists recommended changes to the default content.
 
 ![API Management developer portal development - save content](media/readme-dev-save.png)
 
