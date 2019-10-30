@@ -1,19 +1,16 @@
-New developer portal is a static web application that heavily relies on Content management API, which is just another endpoint in the Azure API Management REST API. If you’re not familiar with it yet, please refer to the [documentation](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest).
+New developer portal is a static web application, which relies on the content management API. The content management API is just another endpoint in the [Azure API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest). You can access it directly or through the Azure Resource Manager (ARM). For simplicity, we will assume you use the direct access API.
 
-The content of the portal (pages, blog posts, etc.) is managed primarily by two endpoints: “content types” and “content items”. These and other endpoints are accessible directly and through ARM API. See details below in subsequent sections.
-
-Unlike classic CMSes that store the content in form of HTML, the developer portal outputs structured JSON where every element from page layout to a hyperlink has its strictly-defined contract. This helps to fully abstract data from its presentation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates and enable many other features.
-
+Unlike classic CMSes, which store the content in form of HTML, the developer portal outputs structured JSON. Every element from page layout to a hyperlink has a strictly-defined contract. It allows to: abstract data from its presentation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates, and more.
 
 ## Authentication
 
-Authentication for content management endpoints works exactly the same way as the rest of them. Therefore, in order to make a call, it requires you to have Shared Access Signature. The process of obtaining and using it is described [here](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication).
+You need to [obtain an access token](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication) to start using the direct access API.
 
 ## Content types
 
-A content type is an entity describing how a particular content item should look like: what is it, what fields does it have, their validation rules and constraints.
+A content type is an entity describing a content item: its what it is, its properties, validation rules, and constraints.
 
-By default, there are several pre-created content types like: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Documents*.
+The following content types are built-in and can't be modified or removed: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Documents*.
 
 ### Get
 
@@ -35,7 +32,7 @@ Response example:
 
 ### Create or update
 
-Manage a specific content type:
+Manage a content type:
 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}
@@ -113,11 +110,11 @@ Response example:
 
 ## Content items
 
-A content item is actual data described by a content type.
+A content item is represents data, which is described by a content type it belongs to.
 
 ### Get
 
-Pull all content items of specific content type:
+Retrieve all content items of a content type:
 
 ```
 GET /contentTypes/{contentTypeId}/contentItems
@@ -139,11 +136,11 @@ Filtering and ordering:
 GET /contentTypes/page/contentItems/about?$filter=contains(title,'about')&$orderby=title
 ```
 
-To learn more read [OData support](#odata-support)
+Refer to the [OData support section](#odata-support) for more details on querying the entities.
 
 ### Create or update
 
-Manage a specific content item:
+Manage a content item:
 
 ```
 GET,PUT,PATCH,DELETE /contentTypes/{contentTypeId}/contentItems/{contentItemId}
@@ -177,11 +174,11 @@ Response example:
 
 ## OData support
 
-Content management API supports a number of OData operations like filtering, ordering, selecting, expanding.
+Content management API supports filtering and ordering OData operations.
 
 ### Filtering
 
-Allows to filter queried collection by one or more entity properties.
+Filter the queried collection by one or more entity properties.
 
 Example:
 
@@ -189,7 +186,7 @@ Example:
 GET /contentTypes/page/contentItems?$filter=title eq 'about'
 ```
 
-A few other options:
+More options:
 
 ```
 $filter=contains(title,'ab')
@@ -205,7 +202,7 @@ $filter=endswith(title,'me')
 
 ### Ordering
 
-Allows ordering requested collection by a specific property of an entity.
+Order the queried collection by an entity property.
 
 Example:
 
@@ -215,7 +212,7 @@ GET /contentTypes/page/contentItems?$orderby=en_us/title desc
 
 ### Selecting (coming soon)
 
-Allows to pick which properties of an entity to return in response.
+Select entity's properties to be returned in the response.
 
 Example:
 
@@ -225,7 +222,7 @@ GET /contentTypes/page/contentItems?$select=en_us/title,en_us/keywords
 
 ### Expanding (coming soon)
 
-Allows to include an object referenced by a property.
+Include an object referenced by a property.
 
 Example:
 
