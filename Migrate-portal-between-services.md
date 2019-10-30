@@ -10,7 +10,7 @@ You need to provide the required parameters to run the script: management API en
 
 If a portal is self-hosted, provide the connection string of the Storage Account specified in the `config.design.json` file. If a portal is managed, refer to [this article](Retrieve-managed-portal-storage-account) for instructions on retrieving the connection string.
 
-**WARNING**: you may want to consider performing a backup of the target portal before running the script.
+**WARNING**: consider performing a backup of the target service's content before running the script. The script removes all the content from the target service.
 
 ## Execution - run
 
@@ -28,4 +28,4 @@ After the script is successfully executed, the target API Management service sho
 
 If the portal of the target service is managed, you need to publish the portal through its administrative user interface. You can find the instructions in the [Azure documentation - Access and customize the managed developer portal in Azure API Management](https://aka.ms/apimdocs/customizeportal) tutorial.
 
-If the portal of the target service is self-hosted, you need to follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal). If it is managed, you need to publish the portal through its administrative user interface.
+If the portal of the target service is self-hosted, you need to follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal).
