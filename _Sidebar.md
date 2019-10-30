@@ -3,7 +3,6 @@
 **Getting started**
 
 1. [[Self-hosting the portal]]
-1. [[Move from managed to self-hosted]]
 
 **DevOps**
 
@@ -13,5 +12,6 @@
 
 **Other**
 
+1. [[Move from managed to self-hosted]]
 1. [[Alternative processes for self-hosted portal]]
 1. [[FAQ]]
