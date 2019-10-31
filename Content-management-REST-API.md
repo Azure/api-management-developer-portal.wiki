@@ -1,6 +1,6 @@
-New developer portal is a static web application, which relies on the content management API. The content management API is just another endpoint in the [Azure API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest). You can access it directly or through the Azure Resource Manager (ARM). For simplicity, we will assume you use the direct access API.
+New developer portal is a static web application, which relies on the content management API. The content management API is an endpoint in the [Azure API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest). You can access it directly or through the Azure Resource Manager (ARM). For simplicity, we will assume you use the direct access API.
 
-Unlike classic CMSes, which store the content in form of HTML, the developer portal outputs structured JSON. Every element from page layout to a hyperlink has a strictly-defined contract. It allows to: abstract data from its presentation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates, and more.
+Unlike classic CMSes, which store content in form of HTML, the developer portal outputs structured JSON. Every element from a page layout to a hyperlink has a strictly-defined contract. This approach allows to abstract data from its representation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates, and more.
 
 ## Authentication
 
@@ -8,7 +8,7 @@ You need to [obtain an access token](https://docs.microsoft.com/rest/api/apimana
 
 ## Content types
 
-A content type is an entity describing a content item: its what it is, its properties, validation rules, and constraints.
+A content type is an entity describing a content item, its properties, validation rules, and constraints.
 
 The following content types are built-in and can't be modified or removed: *Pages*, *Layouts*, *Blog posts*, *Blobs*, *URLs*, *Design blocks*, *Styles*, *Documents*.
 
