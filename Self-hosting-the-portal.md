@@ -19,7 +19,7 @@ Before you run the code below, check the current release tag in the [Releases se
 ```sh
 git clone https://github.com/Azure/api-management-developer-portal.git
 cd api-management-developer-portal
-git checkout v10.10.10
+git checkout 10.11.12
 npm install
 ```
 
