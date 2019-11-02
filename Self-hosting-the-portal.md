@@ -14,7 +14,7 @@ To set up a local development environment, you need to have:
 
 Clone the repository, switch to the latest developer portal release, and install npm packages.
 
-Before you run the code below, check the current release tag in the [Releases section of the repository](https://github.com/Azure/api-management-developer-portal/releases) and replace the sample `v10.10.10` value below with it.
+Before you run the code below, check the current release tag in the [Releases section of the repository](https://github.com/Azure/api-management-developer-portal/releases) and replace the sample `10.11.12` value below with it.
 
 ```sh
 git clone https://github.com/Azure/api-management-developer-portal.git
