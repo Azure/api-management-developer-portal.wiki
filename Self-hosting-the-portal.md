@@ -50,7 +50,7 @@ The developer portal requires API Management's REST API to manage the content an
 1. `"blobStorageContainer"` specifies the container your media files will be uploaded to during local development. You can keep the default value, or adjust it.
 1. Navigate to your Storage Account in the Azure portal. Choose the *Shared access signature* section and generate a blob service SAS URL. Paste this URL in `"blobStorageUrl": "https://<account>.blob.core.windows.net?st=..."`.
 1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.management.azure-api.net"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net`.
-1. Don't set the `"useHipCaptcha"` to true. The next tutorial [[Self-hosting the backend]] explains why captcha doesn't work with the self-hosted portal.
+1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
 ### File `./src/config.publish.json`
 
@@ -68,6 +68,7 @@ The developer portal requires API Management's REST API to manage the content an
 
 1. Copy and paste the `"managementApiUrl"`, `"managementApiAccessToken"`, and `"blobStorageContainer"` values from the previous configuration file.
 1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
+1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
 ### File `./src/config.runtime.json`
 
@@ -81,7 +82,7 @@ The developer portal requires API Management's REST API to manage the content an
 ```
 
 1. Copy and paste the `"managementApiUrl"` value from the previous configuration file.
-1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.developer.azure-api.net"` with the name of your API Management instance. We will explain this setting in the next tutorial [[Self-hosting the backend]].
+1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.developer.azure-api.net"` with the name of your API Management instance.
 
 ### Storage Account
 
@@ -186,6 +187,26 @@ Your website is now live under the hostname specified in your Azure Storage prop
 
 ![API Management developer portal development - visit portal](media/readme-dev-visit.png)
 
+## Step 9: Change API Management notification templates
+
+You need to replace the developer portal URL in the API Management notification templates to point to the self-hosted portal. [This Azure documentation article](https://docs.microsoft.com/azure/api-management/api-management-howto-configure-notifications) explains how to edit them.
+
+In particular, we recommend the following changes to the default templates 
+
+| Notification template | Original content part to modify | Example of content part modification (assuming portal hosted at `https://portal.contoso.com/`) |
+| -- | -- | -- |
+| Email change confirmation |  `<a href="https://portal.contoso.com/$ConfirmQuery">https://portal.contoso.com/$ConfirmQuery</a>` |
+| New developer account confirmation | `<a id="confirmUrl" href="$ConfirmUrl" style="text-decoration:none"><strong>$ConfirmUrl</strong></a>` | `<a id="confirmUrl" href="https://portal.contoso.com/$ConfirmQuery" style="text-decoration:none"><strong>https://portal.contoso.com/$ConfirmQuery</strong></a>` |
+| Invite user | `<a href="$ConfirmUrl">$ConfirmUrl</a>` | `<a href="https://portal.contoso.com/$ConfirmQuery">https://portal.contoso.com/$ConfirmQuery</a>` |
+| New developer account confirmation | `<a id="confirmUrl" href="$ConfirmUrl" style="text-decoration:none"><strong>$ConfirmUrl</strong></a>` | `<a id="confirmUrl" href="https://portal.contoso.com/$ConfirmQuery" style="text-decoration:none"><strong>https://portal.contoso.com/$ConfirmQuery</strong></a>` |
+| New subscription activated | `Visit the developer <a href="http://$DevPortalUrl/developer">profile area</a> to manage your subscription and subscription keys` | `Visit the developer <a href="https://portal.contoso.com/profile">profile area</a> to manage your subscription and subscription keys` |
+| New subscription activated | `Thank you for subscribing to the <a href="http://$DevPortalUrl/products/$ProdId"><strong>$ProdName</strong></a> and welcome to the $OrganizationName developer community. We are delighted to have you as part of the team and are looking forward to the amazing applications you will build using our API!` | `Thank you for subscribing to the <a href="https://portal.contoso.com/product#product=$ProdId"><strong>$ProdName</strong></a> and welcome to the $OrganizationName developer community. We are delighted to have you as part of the team and are looking forward to the amazing applications you will build using our API!` |
+| New subscription activated | `<a href="http://$DevPortalUrl/docs/services?product=$ProdId">Learn about the API</a>` | `<a href="https://portal.contoso.com/product#product=$ProdId">Learn about the API</a>` |
+| New subscription activated | `<p style="font-size:12pt;font-family:'Segoe UI'"><strong><a href="http://$DevPortalUrl/applications">Feature your app in the app gallery</a></strong></p><p style="font-size:12pt;font-family:'Segoe UI'">You can publish your application on our gallery for increased visibility to potential new users.</p><p style="font-size:12pt;font-family:'Segoe UI'"><strong><a href="http://$DevPortalUrl/issues">Stay in touch</a></strong></p><p style="font-size:12pt;font-family:'Segoe UI'">If you have an issue, a question, a suggestion, a request, or if you just want to tell us something, go to the <a href="http://$DevPortalUrl/issues">Issues</a> page on the developer portal and create a new topic.</p>` | (remove) |
+| Password change confirmation | `<a href="$DevPortalUrl">$DevPortalUrl</a>` | `<a href="$DevPortalUrl">https://portal.contoso.com/$ConfirmQuery</a>` |
+| All templates | *Footer link pointing to the developer portal* | *Use `https://portal.contoso.com/` instead* |
+
 ## Next steps
 
-Learn about [[Alternative processes for self-hosted portal]].
+- [[Enable CAPTCHA]]
+- Learn about [[Alternative processes for self-hosted portal]]
