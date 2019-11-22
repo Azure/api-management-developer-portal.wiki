@@ -3,6 +3,7 @@
 **Getting started**
 
 1. [[Self-hosting the portal]]
+1. [[Enable CAPTCHA]]
 
 **DevOps**
 
