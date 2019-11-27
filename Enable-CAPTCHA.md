@@ -9,6 +9,7 @@ To enable the CAPTCHA in your self-hosted portal you need to:
     | -- | -- |
     | `./src/config.design.json`| `"backendUrl": "https://api.contoso.com"` (replace with the custom hostname) |
     | `./src/config.design.json`| `"useHipCaptcha": true` |
+    | `./src/config.publish.json`| `"backendUrl": "https://api.contoso.com"` (replace with the custom hostname) |
     | `./src/config.publish.json` | `"useHipCaptcha": true` |
     | `./src/config.runtime.json` | `"backendUrl": "https://api.contoso.com"` (replace with the custom hostname) |
 
