@@ -6,7 +6,7 @@ Follow the steps below to retrieve the Storage Account connection string for the
    GET https://<api-management-instance>.management.azure-api.net/tenant/settings?api-version=2018-01-01
 
    ...
-   Authentication: SharedAccessSignature token
+   Authorization: SharedAccessSignature token
    ...
    ```
 
