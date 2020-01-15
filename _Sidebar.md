@@ -13,8 +13,8 @@
 
 **Extensibility**
 
+1. [[Implement widgets]]
 1. [[Widget contribution guidelines]]
-1. [[How to implement widgets]]
 1. [[Use community widgets]]
 
 **Other**

@@ -4,7 +4,7 @@ The widget will retrieve session description from the sample [Conference API](`h
 
 If you are lost in the development process, refer to the completed widget located in the `examples` folder of the repository: `/examples/widgets/conference-session`.
 
-![Widget published](media/how-to-implement-widgets/widget-published.png)
+![Widget published](media/Implement-widgets/widget-published.png)
 
 ## Prerequisites
 
@@ -82,7 +82,7 @@ You're now ready to plug in the duplicated scaffold and use it in the developer 
 1. Execute the command `npm start`.
 1. When the application loads, place the new widget on a page. You can find it under the name `Your widget` in the `Community` category in the widget selector.
 
-    ![Widget selector](media/how-to-implement-widgets/widget-selector.png)
+    ![Widget selector](media/Implement-widgets/widget-selector.png)
 1. Save the page by pressing `Ctrl+S` (or `⌘+S` on Apple computers).
 
 > **Note:** In design-time, you can still interact with the website by holding `Ctrl` (or `⌘`) key.
@@ -284,7 +284,7 @@ Allow the session id to be configured through a widget editor:
 
 1. Run `npm start` again. You should be able to change `sessionNumber` in the widget editor. Change the id to `108`, save the changes, and refresh the browser's tab. If you're experiencing problems, you may need to re-add the widget onto the page.
 
-    ![Widget editor](media/how-to-implement-widgets/widget-editor.png)
+    ![Widget editor](media/Implement-widgets/widget-editor.png)
 
 ### 11. Rename the widget
 

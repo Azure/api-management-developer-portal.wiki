@@ -42,4 +42,4 @@ Refer to [our widget contribution guidelines](Widget-contribution-guidelines.md#
 
 1. Run `npm start`. You should be able to see the widget in the *Community* category in the widget selector.
 
-    ![Widget selector](media/how-to-implement-widgets/widget-selector.png)
+    ![Widget selector](media/Implement-widgets/widget-selector.png)
