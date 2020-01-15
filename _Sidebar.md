@@ -11,6 +11,12 @@
 1. [[Retrieve managed portal storage account]]
 1. [[Content management REST API]]
 
+**Extensibility**
+
+1. [[How to implement widgets]]
+1. [[Widget contribution guidelines]]
+1. [[Use community widgets]]
+
 **Other**
 
 1. [[Move from managed to self-hosted]]
