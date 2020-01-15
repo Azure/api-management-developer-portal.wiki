@@ -4,9 +4,9 @@ If you'd like to contribute a widget to the API Management developer portal repo
 1. Implement the widget.
 1. Open a pull request to include your widget in the official repository.
 
-Your widget will inherit the repository's license and will be available for [opt-in installation in the self-hosted version of the portal](Use-community-widgets.md). We may decide to also include it in the managed version of the portal.
+Your widget will inherit the repository's license and will be available for [opt-in installation in the self-hosted version of the portal](Use-community-widgets). We may decide to also include it in the managed version of the portal.
 
-Refer to [the widget implementation tutorial](Implement-widgets.md) for an example of how to develop your own widget.
+Refer to [the widget implementation tutorial](Implement-widgets) for an example of how to develop your own widget.
 
 ## Guidelines
 
