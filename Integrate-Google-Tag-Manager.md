@@ -1,0 +1,46 @@
+Google Tag Manager is a tag management system created by Google to manage JavaScript and HTML tags used for tracking and analytics on websites. For example, you can use Google Tag Manager to integrate Google Analytics, heatmaps, or chatbots (such as LiveChat).
+
+Follow the steps below to plug Google Tag Manager into your self-hosted developer portal.
+
+## 1. Fetch site configuration
+
+Retrieve the portal's configuration.
+
+`GET /contentTypes/document/contentItems/configuration`
+
+```json
+{
+    "nodes": [
+        {
+            "site": {
+                "title": "Microsoft Azure API Management - developer portal",
+                "description": "Discover APIs, learn how to use them, try them out interactively, and sign up to acquire keys.",
+                "keywords": "Azure, API Management, API, developer",
+                "faviconSourceId": null,
+                "author": "Microsoft Azure API Management"
+            }
+        }
+    ]
+}
+```
+
+## 2. Extend site configuration
+
+Extended the configuration from the previous step with Google Tag Manager configuration.
+
+`PUT /contentTypes/document/contentItems/configuration`
+
+```json
+{
+    "nodes": [
+        {
+            "site": { ... },
+            "integration": {
+                "googleTagManager": {
+                    "containerId": "GTM-..."
+                }
+            }
+        }
+    ]
+}
+```
