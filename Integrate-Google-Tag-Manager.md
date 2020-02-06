@@ -4,7 +4,7 @@ Follow the steps below to plug Google Tag Manager into your self-hosted develope
 
 ## 1. Add Google Tag Managed package
 Install *npm* package:
-```bash
+```sh
 npm install @paperbits/gtm --save
 ```
 
