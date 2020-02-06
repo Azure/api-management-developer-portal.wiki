@@ -2,7 +2,7 @@ Google Tag Manager is a tag management system created by Google to manage JavaSc
 
 Follow the steps below to plug Google Tag Manager into your self-hosted developer portal.
 
-## 1. Add Google Tag Managed package
+## 1. Add Google Tag Manager package
 Install *npm* package:
 ```sh
 npm install @paperbits/gtm --save
