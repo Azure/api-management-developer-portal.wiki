@@ -2,7 +2,20 @@ Google Tag Manager is a tag management system created by Google to manage JavaSc
 
 Follow the steps below to plug Google Tag Manager into your self-hosted developer portal.
 
-## 1. Fetch site configuration
+## 1. Add Google Tag Managed package
+Install *npm* package:
+```bash
+npm install @paperbits/gtm --save
+```
+
+Import and register GTM module in `stratup.publish.ts`:
+```ts
+import { GoogleTagManagerPublishModule } from "@paperbits/gtm/gtm.publish.module";
+...
+injector.bindModule(new GoogleTagManagerPublishModule());
+```
+
+## 2. Fetch site configuration
 
 Retrieve the portal's configuration.
 
@@ -24,7 +37,7 @@ Retrieve the portal's configuration.
 }
 ```
 
-## 2. Extend site configuration
+## 3. Extend site configuration
 
 Extended the configuration from the previous step with Google Tag Manager configuration.
 
