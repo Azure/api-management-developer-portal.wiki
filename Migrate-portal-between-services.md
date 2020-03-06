@@ -1,31 +1,20 @@
-The developer portal supports programmatic access to content. It allows you to extract the data from or upload it to your API Management service through [the content management REST API](Content-management-REST-API).
+The developer portal supports programmatic access to content. It allows you to extract the data from or upload it to your API Management service through [the content management REST API](Content-management-REST-API). The REST API access works for both managed and self-hosted portals.
 
-To simplify automation of this process, we've prepared [the `scripts/migrate.bat` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.bat). It exports the content of the portal from one API Management service and imports it into another API Management service - for example, exports from a test environment and imports into the production environment.
+You can use the API to automate migration of content between two API Management services - for example, a service in the test environment and a service in the production environment. [The `scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js) simplifies the migration process.
 
-The subsections below describe how to setup the script, what actions it performs, and what to do after it's executed.
-
-## Pre-execution - configure
-
-You need to provide the required parameters to run the script: management API endpoints, SAS tokens, and Storage Account connection strings for both source and target API Management services.
-
-If a portal is self-hosted, provide the connection string of the Storage Account specified in the `config.design.json` file. If a portal is managed, refer to [this article](Retrieve-managed-portal-storage-account) for instructions on retrieving the connection string.
-
-**WARNING**: consider performing a backup of the target service's content before running the script. The script removes all the content from the target service.
-
-## Execution - run
+**Warning**: the script removes the contents of the destination developer portal in your API Management service. If you're concerned about this step, make sure you perform a backup.
 
 The script performs the following steps:
 
-1. Capture the content of the source portal (excl. media)
-1. Remove all the content of the target portal (incl. media) 
-1. Upload the content of the source portal to the target portal (excl. media)
-1. Download the media files from the source portal
-1. Upload the media files to the target portal
+1. Capture the portal content from the source API Management service (excl. media)
+2. Remove the portal content from the destination API Management service (incl. media) 
+3. Upload the portal content to the destination API Management service (excl. media)
+4. Download the portal's media files from the source API Management service
+5. Upload the portal's media files to the destination API Management service
+6. Optionally and for managed portals only - automatically publish the portal
 
-## Post-execution - publish
+After the script is successfully executed, the target API Management service should contain the same portal content as the source service and you'll be able to see it as an administrator.
 
-After the script is successfully executed, the target API Management service should contain the same portal content as the source service. Although you'll be able to see it as an administrator, the script doesn't publish the portal of the target service to external visitors.
+If you're using a managed portal, you can set the script to auto-publish the destination portal to make the migrated version automatically available to the visitors.
 
-If the portal of the target service is managed, you need to publish the portal through its administrative user interface. You can find the instructions in the [Azure documentation - Access and customize the managed developer portal in Azure API Management](https://aka.ms/apimdocs/customizeportal) tutorial.
-
-If the portal of the target service is self-hosted, you need to follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal).
+If you're using a self-hosted portal, you need to publish the destination portal manually. You can follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal).
