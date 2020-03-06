@@ -10,6 +10,5 @@ Follow the steps below to retrieve the Storage Account connection string for the
    ...
    ```
 
-1. Look for the `"PortalStorageConnectionString"` field in the response. Its value is the Storage Account connection string of the managed portal of your API Management service.
-
-Managed portal stores media in a blob container named `content`.
+1. Look for the `"PortalStorageConnectionString"` field in the response. Its value is the Storage Account connection string of the managed portal of your API Management service. Managed portal stores media in a blob container named `content`.
+1. If you need to convert the connection string to a SAS URL, you can do so through the [`scripts/retrieveStorageSasUrl.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/retrieveStorageSasUrl.js).
