@@ -1,4 +1,4 @@
-New developer portal is a static web application, which relies on the content management API. The content management API is an endpoint in the [Azure API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest). You can access it directly or through the Azure Resource Manager (ARM). For simplicity, we will assume you use the direct access API.
+New developer portal is a static web application, which relies on the content management API. The content management API is an endpoint in the [Azure API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest). You can use via the direct access API in API Management.
 
 Unlike classic CMSes, which store content in form of HTML, the developer portal outputs structured JSON. Every element from a page layout to a hyperlink has a strictly-defined contract. This approach allows to abstract data from its representation, ensure content consistency, avoid mixing different types of data, build JSON-based ARM templates, and more.
 
