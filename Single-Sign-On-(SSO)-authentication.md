@@ -1,4 +1,4 @@
-Among other authentication methods the Developer portal supports Single Sign On (SSO). In order to authenticate with this method you need to make a call to `/signin-sso` with the token in query parameter:
+Among other authentication methods, the Developer portal supports Single Sign-On (SSO). In order to authenticate with this method you need to make a call to `/signin-sso` with the token in the query parameter:
 ```
 https://developer.contoso.azure-api.net/signin-sso?token=[user-specific token]
 ```
