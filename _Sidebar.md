@@ -23,4 +23,4 @@
 1. [[Alternative processes for self-hosted portal]]
 1. [[Integrate Google Tag Manager]]
 1. [[FAQ]]
-1. [[Single-Sign-On-(SSO)-authentication]]
+1. [[Single Sign-On (SSO) authentication]]
