@@ -2,6 +2,6 @@ As your business requirements change, you can end up in a situation, when the ma
 
 You can transition from the managed version to a self-hosted version within the same API Management service instance, while preserving all the modifications that have been carried out through the managed version (for example, changes to pages and configuration, uploaded media files).
 
-The process is almost identical to [setting up a generic self-hosted portal](Self-hosting-the-portal) with one exception in the configuration step: the Storage Account in the `config.design.json` file needs to be the same as the Storage Account of the managed version of the portal. Refer to [this article](Retrieve-managed-portal-storage-account) for instructions on how to retrieve this SAS URL.
+The process is almost identical to [setting up a generic self-hosted portal](Self-hosting-the-portal) with one exception in the configuration step: the Storage Account in the `config.design.json` file needs to be the same as the Storage Account of the managed version of the portal. Refer to [this article](Retrieve-managed-portal-storage-account-and-SAS-URL) for instructions on how to retrieve this SAS URL.
 
 We recommend using a separate Storage Account in the `config.publish.json` file. This approach gives you more control and simplifies the management of the hosting service of your portal.
