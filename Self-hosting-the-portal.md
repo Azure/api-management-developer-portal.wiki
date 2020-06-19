@@ -1,5 +1,7 @@
 In this tutorial, we describe how to setup your local development environment, carry out changes in the developer portal, and publish and deploy them to an Azure Storage Account.
 
+If you have already uploaded or modified media files in the managed portal, you need to follow the [[Move from managed to self-hosted]] guide instead.
+
 ## Requirements
 
 To set up a local development environment, you need to have:
