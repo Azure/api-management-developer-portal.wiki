@@ -1,5 +1,3 @@
-# Configuring OAuth 2.0
-
 ## Azure Active Directory example
 
 **Authorization endpoint**
