@@ -12,7 +12,7 @@ https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/token
 
 https://graph.microsoft.com/.default
 
-
+<img width="657" alt="oauth-config-example" src="https://user-images.githubusercontent.com/2320302/86863788-bef07d00-c080-11ea-98a9-f35ed4f77fd7.png">
 
 ## Callback URLs
 
