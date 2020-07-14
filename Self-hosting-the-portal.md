@@ -116,7 +116,7 @@ Create the media container:
 
 ## Step 3: Provision the default template
 
-API Management service does not contain any portal content by default, so you need to provision it manually.
+API Management service does not contain any portal content by default, so you need to provision it manually. Do not run this step if you already have the portal content in your API Management service (for example, if you're migrating from the managed version).
 
 First, specify the following parameters in the `scripts\generate.bat` file:
 
