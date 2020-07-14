@@ -24,3 +24,4 @@
 1. [[Integrate Google Tag Manager]]
 1. [[FAQ]]
 1. [[Single Sign-On (SSO) authentication]]
+1. [[Configuring OAuth 2.0]]

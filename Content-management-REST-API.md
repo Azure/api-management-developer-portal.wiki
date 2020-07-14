@@ -51,7 +51,7 @@ Response example:
     "type": "Microsoft.ApiManagement/service/contentTypes",
     "name": "page",
     "properties": {
-        "title": "Page",
+        "name": "Page",
         "description": "A regular page",
         "version": "1.0.0",
         "schema": {
