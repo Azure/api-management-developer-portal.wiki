@@ -1,8 +1,11 @@
 Google Tag Manager is a tag management system created by Google to manage JavaScript and HTML tags used for tracking and analytics on websites. For example, you can use Google Tag Manager to integrate Google Analytics, heatmaps, or chatbots (such as LiveChat).
 
-Follow the steps below to plug Google Tag Manager into your self-hosted developer portal.
+Follow the steps below to plug Google Tag Manager into your managed or self-hosted developer portal.
 
-## (optional - only for self-hosted portals) 1. Add Google Tag Manager package
+## 1. Add Google Tag Manager package
+
+**This step is not required for managed portals.**
+
 Install *npm* package:
 ```sh
 npm install @paperbits/gtm --save
