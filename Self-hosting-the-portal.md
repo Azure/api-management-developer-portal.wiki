@@ -36,9 +36,7 @@ The developer portal requires API Management's REST API to manage the content an
 ```json
 {
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-  "managementApiVersion": "2018-06-01-preview",
   "managementApiAccessToken": "SharedAccessSignature ...",
-  "managementApiUserId": "1",
   "blobStorageContainer": "content",
   "blobStorageUrl": "https://<account>.blob.core.windows.net?st=...",
   "environment": "development",
@@ -59,7 +57,6 @@ The developer portal requires API Management's REST API to manage the content an
 ```json
 {
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-  "managementApiVersion": "2018-06-01-preview",
   "managementApiAccessToken": "SharedAccessSignature...",
   "blobStorageContainer": "content",
   "blobStorageConnectionString": "DefaultEndpointsProtocol=...",
@@ -77,7 +74,6 @@ The developer portal requires API Management's REST API to manage the content an
 ```json
 {
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
-  "managementApiVersion": "2018-06-01-preview",
   "environment": "runtime",
   "backendUrl": "https://<service-name>.developer.azure-api.net"
 }
