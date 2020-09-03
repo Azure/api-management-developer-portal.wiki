@@ -4,7 +4,7 @@ You can use the API to automate migration of content between two API Management 
 
 **Warning**: the script removes contents of the developer portal in your destination API Management service. If you're concerned about it, make sure you perform a backup.
 
-**Note**: If you're using the self-hosted portal with explicitly-defined custom storage account for hosting media files (i.e., you define the `blobStorageUrl` setting in the `config.design.json` configuration file), you need to use the original [`scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js). The old, non-v2 script doesn't work for managed or self-hosted portals with the media Storage Account managed by API Management.
+**Note**: If you're using a self-hosted portal with explicitly-defined custom storage account for hosting media files (i.e., you define the `blobStorageUrl` setting in the `config.design.json` configuration file), you need to use the original [`scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js). The old, non-v2 script doesn't work for managed or self-hosted portals with the media Storage Account managed by API Management.
 
 The script performs the following steps:
 
