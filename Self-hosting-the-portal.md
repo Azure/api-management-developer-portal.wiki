@@ -29,7 +29,7 @@ Note: If you wish to have the best experience with the developer portal, always 
 
 ## Step 2: Configure
 
-The developer portal requires API Management's REST API to manage the content and a blob storage to host uploaded files (e.g., images).
+The developer portal requires API Management's REST API to manage the content.
 
 ### File `./src/config.design.json`
 
@@ -59,7 +59,7 @@ The developer portal requires API Management's REST API to manage the content an
 }
 ```
 
-1. Copy and paste the `"managementApiUrl"`, `"managementApiAccessToken"`, and `"blobStorageContainer"` values from the previous configuration file.
+1. Copy and paste the `"managementApiUrl"`, and `"managementApiAccessToken"` values from the previous configuration file.
 1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
 1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
@@ -96,14 +96,6 @@ Enable CORS:
 1. Select all the HTTP verbs in the *Allowed methods* column.
 1. Click *Save*.
 
-Create the media container:
-
-1. Navigate to your Storage Account in the Azure portal and click on *Storage Explorer* from the menu on the left.
-1. Right click on *Blob containers* and select *Create blob container*.
-1. Type in the name you specified in the `config.publish.json` in the `blobStorageContainer` field (default: `content`).
-1. Leave the access level as *Private*.
-1. Click *OK*.
-
 ## Step 3: Provision the default template
 
 API Management service does not contain any portal content by default, so you need to provision it manually. Do not run this step if you already have the portal content in your API Management service (for example, if you're migrating from the managed version).
@@ -113,22 +105,20 @@ First, specify the following parameters in the `scripts\generate.bat` file:
 ```sh
 set management_endpoint="<service-name>.management.azure-api.net"
 set access_token="SharedAccessSignature ..."
-set storage_connection_string="DefaultEndpointsProtocol=..."
+set source_folder="..."
 ```
 
 | Parameter name in `generate.bat` | Parameter description                                  | Notes                                                                                                                                                                                                               |
 |----------------------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `management_endpoint`            | API Management direct API endpoint                     |                                                                                                                                                                                                                     |
-| `access_token`                   | API Management REST API access token                   | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |
-| `storage_connection_string`      | Storage Account connection string                      | Connection string to the Storage Account, which will host media files. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file. |
-| `data_file`                      | Location of the file with the default content.         | You don't need to change this value.                                                                                                                                                                                |
-| `media_folder`                   | Location of the folder with the default media content. | You don't need to change this value.                                                                                                                                                                                |
+| `access_token`                   | API Management REST API access token                   | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |                                                                                                                                                                               |
+| `source_folder`                    | Location of the folder with the data and media content.| You don't need to change this value.                                                                                                                                                                                |
 
 
-Execute the data generation script, which will upload content through [cURL]( https://curl.haxx.se/download.html) through the REST API:
+Execute the data generation script, which will upload content through the REST API:
 
 ```sh
-cd scripts
+cd scripts.v2
 .\generate.bat
 cd ..
 ```
