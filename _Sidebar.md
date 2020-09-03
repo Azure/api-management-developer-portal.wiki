@@ -8,7 +8,6 @@
 **DevOps**
 
 1. [[Migrate portal between services]]
-1. [[Retrieve managed portal storage account and SAS URL]]
 1. [[Content management REST API]]
 
 **Extensibility**

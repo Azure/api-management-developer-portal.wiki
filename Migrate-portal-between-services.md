@@ -1,8 +1,10 @@
-The developer portal supports programmatic access to content. It allows you to extract the data from or upload it to your API Management service through [the content management REST API](Content-management-REST-API). The REST API access works for both managed and self-hosted portals.
+Developer portal supports programmatic access to content. It allows you to import data to or export it from an API Management service through [the content management REST API](Content-management-REST-API). The REST API access works for both managed and self-hosted portals.
 
-You can use the API to automate migration of content between two API Management services - for example, a service in the test environment and a service in the production environment. [The `scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js) simplifies the migration process.
+You can use the API to automate migration of content between two API Management services - for example, a service in the test environment and a service in the production environment. The [`scripts.v2/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts.v2/migrate.js) simplifies this automation process.
 
-**Warning**: the script removes the contents of the destination developer portal in your API Management service. If you're concerned about this step, make sure you perform a backup.
+**Warning**: the script removes contents of the developer portal in your destination API Management service. If you're concerned about it, make sure you perform a backup.
+
+**Note**: If you're using the self-hosted portal with explicitly-defined custom storage account for hosting media files (i.e., you define the `blobStorageUrl` setting in the `config.design.json` configuration file), you need to use the original [`scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js). The old, non-v2 script doesn't work for managed or self-hosted portals with the media Storage Account managed by API Management.
 
 The script performs the following steps:
 
@@ -15,6 +17,4 @@ The script performs the following steps:
 
 After the script is successfully executed, the target API Management service should contain the same portal content as the source service and you'll be able to see it as an administrator.
 
-If you're using a managed portal, you can set the script to auto-publish the destination portal to make the migrated version automatically available to the visitors.
-
-If you're using a self-hosted portal, you need to publish the destination portal manually. You can follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal).
+If you're using a managed portal, you can set the script to auto-publish the destination portal to make the migrated version automatically available to the visitors. If you're using a self-hosted portal, you need to publish the destination portal manually. You can follow the publishing and hosting instructions from [the general self-hosted portal tutorial](Self-hosting-the-portal).
