@@ -37,8 +37,6 @@ The developer portal requires API Management's REST API to manage the content an
 {
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "managementApiAccessToken": "SharedAccessSignature ...",
-  "blobStorageContainer": "content",
-  "blobStorageUrl": "https://<account>.blob.core.windows.net?st=...",
   "environment": "development",
   "backendUrl": "https://<service-name>.developer.azure-api.net",
   "useHipCaptcha": false
@@ -47,8 +45,6 @@ The developer portal requires API Management's REST API to manage the content an
 
 1. Replace `<service-name>` in `"managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/contoso-api`. You don't need to replace the `xxx...x` strings.
 1. [Enable the direct REST API access](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication#ManuallyCreateToken) to your API Management instance. Copy the generated token and place it in the `"managementApiAccessToken": "SharedAccessSignature ..."` parameter.
-1. `"blobStorageContainer"` specifies the container your media files will be uploaded to during local development. You can keep the default value, or adjust it.
-1. Navigate to your Storage Account in the Azure portal. Choose the *Shared access signature* section and generate a blob service SAS URL. Paste this URL in `"blobStorageUrl": "https://<account>.blob.core.windows.net?st=..."`.
 1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.management.azure-api.net"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net`.
 1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
@@ -58,8 +54,6 @@ The developer portal requires API Management's REST API to manage the content an
 {
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "managementApiAccessToken": "SharedAccessSignature...",
-  "blobStorageContainer": "content",
-  "blobStorageConnectionString": "DefaultEndpointsProtocol=...",
   "environment": "publishing",
   "useHipCaptcha": false
 }
