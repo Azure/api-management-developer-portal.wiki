@@ -4,16 +4,14 @@ You can use the API to automate migration of content between two API Management 
 
 **Warning**: the script removes contents of the developer portal in your destination API Management service. If you're concerned about it, make sure you perform a backup.
 
-**Note**: If you're using a self-hosted portal with explicitly-defined custom Storage Account for hosting media files (i.e., you define the `blobStorageUrl` setting in the `config.design.json` configuration file), you need to use the original [`scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts/migrate.js). The original script doesn't work for managed or self-hosted portals with the media Storage Account managed by API Management - use the script from the `/scripts.v2` folder instead.
+**Note**: If you're using a self-hosted portal with explicitly-defined custom Storage Account for hosting media files (i.e., you define the `blobStorageUrl` setting in the `config.design.json` configuration file), you need to use the original [`scripts/migrate.js` script](https://github.com/Azure/api-management-developer-portal/blob/master/scripts.v2/migrate.js). The original script doesn't work for managed or self-hosted portals with the media Storage Account managed by API Management - use the script from the `/scripts.v2` folder instead.
 
 The script performs the following steps:
 
-1. Capture the portal content from the source API Management service (excl. media)
-2. Remove the portal content from the destination API Management service (incl. media) 
-3. Upload the portal content to the destination API Management service (excl. media)
-4. Download the portal's media files from the source API Management service
-5. Upload the portal's media files to the destination API Management service
-6. Optionally and for managed portals only - automatically publish the portal
+1. Capture the portal content and media from the source API Management service.
+2. Remove the portal content and media from the destination API Management service. 
+3. Upload the portal content and media to the destination API Management service
+4. Optionally and for managed portals only - automatically publish the portal
 
 After the script is successfully executed, the target API Management service should contain the same portal content as the source service and you'll be able to see it as an administrator.
 
