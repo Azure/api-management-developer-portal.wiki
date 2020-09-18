@@ -147,12 +147,12 @@ export const LaunchOptions = {
 ## Running tests
 Out of the box, there are two ways to execute tests in this project:
 
-Trough `npm` command:
+**NPM command**
 ```
 npm run test
 ```
-Another way is to use the Test explorer VS Code extension, which has convenient UI and autorun tests on every change of the source code.
+**Test Explorer**
+
+Test Explorer extension for VS Code (for example, [Mocha Test Explorer](https://marketplace.visualstudio.com/items?itemName=hbenl.vscode-mocha-test-adapter)) has convenient UI and an option tp autorun tests on every change of the source code:
 
 ![image](https://user-images.githubusercontent.com/2320302/93644489-eafc7880-f9b6-11ea-8744-363c83c4d302.png)
-
-For example, you can download and install [Mocha Test Explorer](https://marketplace.visualstudio.com/items?itemName=hbenl.vscode-mocha-test-adapter) extension.
