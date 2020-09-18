@@ -44,7 +44,7 @@ httpClient.mock()
 An end-to-end test executes a particular user scenario taking exact steps that the user is expected to perform. In case of a web application, such as APIM developer portal, the user works in the browser, clicking and scrolling through the content to achieve certain results. Using helper browser manipulation libraries like Puppeteer (https://github.com/puppeteer/puppeteer) we can simulate user actions, and hence, automate assumed scenarios. Besides that, while running such tests, we can automatically take screenshots of pages or components at any stage to later compare them with previous results catching every deviation and potential regressions.
 
 ### Example scenario
-Let's assume that we need to validate a user sign-in flow. This scenario would require a user to
+Let's assume that we need to validate a user sign-in flow. This scenario would require us to:
 1. Open browser and navigate to the sign-in page;
 2. Type-in email;
 3. Type-in password;
