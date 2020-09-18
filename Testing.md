@@ -18,7 +18,7 @@ expect(passwordInput.isValid.to.equal(true);
 ```
 
 ### Project structure
-It is a common case to keep a unit test next to a component it is supposed to validate.
+It is a common case to keep a unit test next to the component it is supposed to validate.
 ```
 component.ts
 component.spec.ts
