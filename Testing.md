@@ -70,7 +70,7 @@ await this.page.click("#signin");
 // 5. Verify that user got redirected to Home page
 expect(page.url()).to.equal("https://contoso.com");
 
-// 6. Verify that and that page contains "Profile" menu item
+// 6. Verify that the page contains "Profile" menu item
 const profileMenuItem = await this.page.$("#profile");
 expect(profileMenuItem).not.equals(null);
 ```
