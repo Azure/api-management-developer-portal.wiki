@@ -7,6 +7,7 @@ Let's assume that we're testing a password input control and expect that it acce
 
 ```
 const passwordInput = new PasswordInput();
+
 passwordInput.value = "";
 expect(passwordInput.isValid).to.equal(false);
 
@@ -26,6 +27,7 @@ component.spec.ts
 
 
 ### Mocking HTTP requests
+There are cases when we expect a component to make HTTP requests and react properly to different kind of responses. In order to simulate specific HTTP responses, we can use MockHttpClient that implements HttpClient interface used by many other components of this project.
 ```
 const httpClient = new MockHttpClient();
 
