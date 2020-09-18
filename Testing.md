@@ -74,7 +74,7 @@ expect(page.url()).to.equal("https://contoso.com");
 const profileMenuItem = await this.page.$("#profile");
 expect(profileMenuItem).not.equals(null);
 ```
-**Note:** Here strings like "#email", "#password" and "#signin" are CSS-like selectors that identify HTML elements on the page. [Learn more](https://www.w3.org/TR/selectors-3/).
+**Note:** Here strings like "#email", "#password" and "#signin" are CSS-like selectors that identify HTML elements on the page. See [W3C specification](https://www.w3.org/TR/selectors-3/) to learn more.
 
 ### UI component maps
 Very often user flows go through the same pages or components, a good example of that would be the main website menu that is present on every page. Therefore, it makes sense to create a UI component map to avoid configuring (and updating) the same selectors for every single test. For example, the steps 2-6 in the basic sign-in scenario described above, could be replaced with just two lines:
