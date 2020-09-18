@@ -50,7 +50,7 @@ Let's assume that we need to validate a user sign-in flow. This scenario would r
 3. Type-in password;
 4. Click "Sign in" button;
 5. Verify that user got redirected to Home page;
-6. Verify that and that page contains "Profile" menu item (one of the possible indicators that sign-in was successful).
+6. Verify that the page contains "Profile" menu item (one of the possible indicators that sign-in was successful).
 
 To make it perform automatically, we create a script with exactly the same steps:
 ```
