@@ -16,16 +16,13 @@ expect(passwordInput.isValid).to.equal(false);
 passwordInput.value = "p@ssw0rd";
 expect(passwordInput.isValid.to.equal(true);
 ```
-
+ 
 ### Project structure
 It is a common case to keep a unit test next to the component it is supposed to validate.
 ```
 component.ts
 component.spec.ts
 ```
-ChaiJS assertion library (https://www.chaijs.com/)
-
-`expect(someThing).to.equal(otherThing);`
 
 
 ### Mocking HTTP requests
