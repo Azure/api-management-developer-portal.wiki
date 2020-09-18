@@ -15,6 +15,7 @@
 1. [[Implement widgets]]
 1. [[Widget contribution guidelines]]
 1. [[Use community widgets]]
+1. [[Testing]]
 
 **Other**
 
