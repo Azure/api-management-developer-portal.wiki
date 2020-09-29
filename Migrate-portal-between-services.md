@@ -8,8 +8,8 @@ You can use the API to automate migration of content between two API Management 
 
 The script performs the following steps:
 
-1. Capture the portal content and media from the source API Management service.
-2. Remove the portal content and media from the destination API Management service. 
+1. Capture the portal content and media from the source API Management service
+2. Remove the portal content and media from the destination API Management service
 3. Upload the portal content and media to the destination API Management service
 4. Optionally and for managed portals only - automatically publish the portal
 
