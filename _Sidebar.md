@@ -21,6 +21,7 @@
 
 1. [[Move from managed to self-hosted]]
 1. [[Alternative processes for self-hosted portal]]
+1. [[Integrate Application Insights]]
 1. [[Integrate Google Tag Manager]]
 1. [[FAQ]]
 1. [[Single Sign-On (SSO) authentication]]
