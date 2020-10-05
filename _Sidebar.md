@@ -8,7 +8,7 @@
 **DevOps**
 
 1. [[Migrate portal between services]]
-1. [[Content management REST API]]
+1. [[Content management API]]
 
 **Extensibility**
 
@@ -17,12 +17,14 @@
 1. [[Use community widgets]]
 1. [[Testing]]
 
+**Observability**
+1. [[Integrate Application Insights]]
+1. [[Integrate Google Tag Manager]]
+
 **Other**
 
 1. [[Move from managed to self-hosted]]
 1. [[Alternative processes for self-hosted portal]]
-1. [[Integrate Application Insights]]
-1. [[Integrate Google Tag Manager]]
 1. [[FAQ]]
 1. [[Single Sign-On (SSO) authentication]]
 1. [[Configuring OAuth 2.0]]
