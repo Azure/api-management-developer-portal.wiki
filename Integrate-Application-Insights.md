@@ -1,4 +1,4 @@
-Application Insights, a feature of Azure Monitor, is an extensible Application Performance Management (APM) service for developers and DevOps professionals. Use it to monitor your live applications. It will automatically detect performance anomalies, and includes powerful analytics tools to help you diagnose issues and to understand what users actually do with your app. It's designed to help you continuously improve performance and usability.
+Application Insights, a feature of Azure Monitor, is an extensible Application Performance Management service for developers and DevOps professionals. Use it to monitor your developer portal and detect performance anomalies. Application Insights includes powerful analytics tools to help you understand what users actually do while visiting your developer portal.
 
 Follow the steps below to plug Application Insights into your managed or self-hosted developer portal.
 
