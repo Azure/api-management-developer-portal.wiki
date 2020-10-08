@@ -4,3 +4,4 @@ https://contoso.com/signin-sso?token=[user-specific token]
 ```
 You can generate *user-specific token* (including admin tokens) using [Get Shared Access Token](https://docs.microsoft.com/en-us/rest/api/apimanagement/2019-12-01/user/getsharedaccesstoken) operation of [API Management REST API](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/api-management-rest).
 
+**Note:** The token must be URL-encoded.
