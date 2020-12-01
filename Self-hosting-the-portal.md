@@ -96,34 +96,7 @@ Enable CORS:
 1. Select all the HTTP verbs in the *Allowed methods* column.
 1. Click *Save*.
 
-## Step 3: Provision the default template
-
-API Management service does not contain any portal content by default, so you need to provision it manually. Do not run this step if you already have the portal content in your API Management service (for example, if you're migrating from the managed version).
-
-First, specify the following parameters in the `scripts\generate.bat` file:
-
-```sh
-set management_endpoint="<service-name>.management.azure-api.net"
-set access_token="SharedAccessSignature ..."
-set source_folder="..."
-```
-
-| Parameter name in `generate.bat` | Parameter description                                  | Notes                                                                                                                                                                                                               |
-|----------------------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `management_endpoint`            | API Management direct API endpoint                     |                                                                                                                                                                                                                     |
-| `access_token`                   | API Management REST API access token                   | It's the same access token you used for the `./src/config.design.json` and `./src/config.publish.json` files.                                                                                                       |                                                                                                                                                                               |
-| `source_folder`                    | Location of the folder with the data and media content.| You don't need to change this value.                                                                                                                                                                                |
-
-
-Execute the data generation script, which will upload content through the REST API:
-
-```sh
-cd scripts.v2
-.\generate.bat
-cd ..
-```
-
-## Step 4: Run the portal
+## Step 3: Run the portal
 
 Now you can build and run a local portal instance in the development mode (with all the optimizations turned off and source maps turned on).
 
@@ -135,13 +108,13 @@ npm start
 
 It will automatically open the default browser with your local developer portal instance. The default address is `http://localhost:8080`, but the port can change if `8080` is already occupied. Any changes to the codebase of the project will trigger a rebuild and refresh your browser window.
 
-## Step 5: Edit through the visual editor
+## Step 4: Edit through the visual editor
 
 Customize your portal, author content, organize the structure of the website, and style its appearance through the built-in visual editor. Refer to [the Azure documentation tutorial for the managed version of the portal](https://aka.ms/apimdocs/customizeportal), which covers the basics of the administrative user interface and lists recommended changes to the default content.
 
 ![API Management developer portal development - save content](media/readme-dev-save.png)
 
-## Step 6: Publish locally
+## Step 5: Publish locally
 
 The portal data is described in form of strong-typed objects. The following command will translate them into static files and place the output in the `./dist/website` directory:
 
@@ -151,7 +124,7 @@ npm run publish
 
 ![API Management developer portal development - generate static files](media/readme-dev-generate.png)
 
-## Step 7: Upload
+## Step 6: Upload
 
 Use Azure CLI to upload the locally generated static files to a blob, and make them accessible to your visitors:
 
@@ -163,13 +136,13 @@ Replace `<account-connection-string>` with the connection string of your Storage
 
 ![API Management developer portal development - publish portal](media/readme-dev-upload.png)
 
-## Step 8: Visit your website
+## Step 7: Visit your website
 
 Your website is now live under the hostname specified in your Azure Storage properties (*Primary endpoint* in *Static websites*).
 
 ![API Management developer portal development - visit portal](media/readme-dev-visit.png)
 
-## Step 9: Change API Management notification templates
+## Step 8: Change API Management notification templates
 
 You need to replace the developer portal URL in the API Management notification templates to point to the self-hosted portal. [This Azure documentation article](https://docs.microsoft.com/azure/api-management/api-management-howto-configure-notifications) explains how to edit them.
 
