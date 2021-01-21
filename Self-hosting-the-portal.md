@@ -7,10 +7,10 @@ If you have already uploaded or modified media files in the managed portal, you 
 To set up a local development environment, you need to have:
 
 - API Management instance. If you don't have one, [follow this tutorial](https://docs.microsoft.com/azure/api-management/get-started-create-service-instance).
-- Storage Account with [the static websites feature](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website) enabled. Learn [how to create a new Storage Account in Azure](https://docs.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal).
+- Storage Account with [the static websites feature](https://docs.microsoft.com/azure/storage/blobs/storage-blob-static-website) enabled. Learn [how to create a new Storage Account in Azure](https://docs.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal).
 - Git on your machine. Install it by following [this Git tutorial](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 - Node.js (LTS version, `v10.15.0` or later) and npm on your machine. Follow [this tutorial](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) to install them.
-- Azure CLI. Follow [the Azure CLI installation steps](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest).
+- Azure CLI. Follow [the Azure CLI installation steps](https://docs.microsoft.com/cli/azure/install-azure-cli-windows?view=azure-cli-latest).
 
 ## Step 1: Setup local environment
 
@@ -25,7 +25,7 @@ git checkout 10.11.12
 npm install
 ```
 
-Note: If you wish to have the best experience with the developer portal, always use the latest [GitHub release](https://github.com/Azure/api-management-developer-portal/releases) and keep updating your fork. The `master` branch of this repository is used for daily development purposes and contains unstable version of the software.
+Note: Always use the [latest portal release](https://github.com/Azure/api-management-developer-portal/releases) and keep your forked portal up-to-date. The `master` branch of this repository is used for daily development purposes and contains unstable version of the software.
 
 ## Step 2: Configure
 
@@ -35,16 +35,16 @@ The developer portal requires API Management's REST API to manage the content.
 
 ```json
 {
+  "environment": "development",
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "managementApiAccessToken": "SharedAccessSignature ...",
-  "environment": "development",
   "backendUrl": "https://<service-name>.developer.azure-api.net",
   "useHipCaptcha": false
 }
 ```
 
 1. Replace `<service-name>` in `"managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/contoso-api`. You don't need to replace the `xxx...x` strings.
-1. [Enable the direct REST API access](https://docs.microsoft.com/en-us/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication#ManuallyCreateToken) to your API Management instance. Copy the generated token and place it in the `"managementApiAccessToken": "SharedAccessSignature ..."` parameter.
+1. [Enable the direct REST API access](https://docs.microsoft.com/rest/api/apimanagement/apimanagementrest/azure-api-management-rest-api-authentication#ManuallyCreateToken) to your API Management instance. Copy the generated token and place it in the `"managementApiAccessToken": "SharedAccessSignature ..."` parameter.
 1. Replace `<service-name>` in `"backendUrl": "https://<service-name>.management.azure-api.net"` with the name of your API Management instance. For example: `https://contoso-api.management.azure-api.net`.
 1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
@@ -52,23 +52,22 @@ The developer portal requires API Management's REST API to manage the content.
 
 ```json
 {
+  "environment": "publishing",
   "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "managementApiAccessToken": "SharedAccessSignature...",
-  "environment": "publishing",
   "useHipCaptcha": false
 }
 ```
 
 1. Copy and paste the `"managementApiUrl"`, and `"managementApiAccessToken"` values from the previous configuration file.
-1. Provide the connection string to your Storage Account in the `"blobStorageConnectionString": "DefaultEndpointsProtocol=https;AccountName=..."` parameter. You can find it the *Access keys* section of your Storage Account in the Azure portal. This storage account will host your portal.
 1. If you'd like to enable CAPTCHA in your developer portal, follow the [[Enable CAPTCHA]] tutorial.
 
 ### File `./src/config.runtime.json`
 
 ```json
 {
-  "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "environment": "runtime",
+  "managementApiUrl": "https://<service-name>.management.azure-api.net/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/xxxxx/providers/Microsoft.ApiManagement/service/<service-name>",
   "backendUrl": "https://<service-name>.developer.azure-api.net"
 }
 ```
@@ -129,7 +128,7 @@ npm run publish
 Use Azure CLI to upload the locally generated static files to a blob, and make them accessible to your visitors:
 
 ```sh
-az storage blob upload-batch --source dist/website --destination $web --connection-string <account-connection-string>
+az storage blob upload-batch --source dist/website --destination '$web' --connection-string <account-connection-string>
 ```
 
 Replace `<account-connection-string>` with the connection string of your Storage Account. You can get it from the *Access keys* section of your Storage Account, similarly to how you did it for the `./src/config.publish.json` file.
